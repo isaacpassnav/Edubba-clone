@@ -29,7 +29,7 @@ This project demonstrates:
 
 The video link for the assignment should be posted in Microsoft Teams.
 
-[Software Demo Video](http://youtube.link.goes.here)
+Software Demo Video: https://www.youtube.com/watch?v=f3Z6WAYmK5Q
 
 # Development Environment
 
