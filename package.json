@@ -1,16 +1,18 @@
 {
   "name": "edubba-clone",
   "version": "1.0.0",
-  "description": "CSE 310 Sprint 1 SQL relational database demo inspired by Edubba.",
+  "description": "CSE 310 sprint project demos inspired by Edubba.",
   "type": "module",
   "private": false,
   "scripts": {
-    "start": "node --no-warnings src/edubba-sql-demo.mjs",
+    "start": "node --no-warnings server.mjs",
     "demo": "node --no-warnings src/edubba-sql-demo.mjs",
     "demo:list": "node --no-warnings src/edubba-sql-demo.mjs --list",
     "demo:integrity": "node --no-warnings src/edubba-sql-demo.mjs --integrity",
     "demo:crud": "node --no-warnings src/edubba-sql-demo.mjs --write",
     "demo:reset": "node --no-warnings src/edubba-sql-demo.mjs --reset",
+    "web": "node --no-warnings server.mjs",
+    "module2": "node --no-warnings server.mjs",
     "test": "node --no-warnings --test tests/*.test.mjs"
   },
   "engines": {
