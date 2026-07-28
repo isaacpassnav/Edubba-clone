@@ -1,183 +1,80 @@
-# Overview
+# Edubba Clone
 
-Edubba Clone is a small medical-reference learning project. The purpose is to
-practice how a software engineer can model and display clinical information
-using relational SQL, JavaScript, Node.js, JSON data, and browser DOM updates.
+Edubba Clone is a small medical reference project for CSE 310. It is inspired by
+my private Edubba/Medex project, but this repository only uses safe local sample
+data.
 
-The real Edubba project is private and uses PostgreSQL/Supabase. This public
-clone uses a local SQLite database so the code can be shared, executed, and
-reviewed without exposing production code, secrets, or private data.
+The application runs a local Node.js backend and a browser frontend. The user can
+search medications, filter by drug class, open a medication profile page, and see
+clinical information loaded from JSON.
 
-Module #1 SQL data comes from this repository:
+Software Demo Video: (https://www.youtube.com/watch?v=1OvmTY-ZdBE)
 
-- `sql/schema.sql`: creates the database tables.
-- `sql/seed.sql`: inserts sample medication, dosage, and interaction data.
-- `data/edubba_demo.sqlite`: generated local database file, ignored by Git.
-
-Module #2 medication data comes from the private Edubba reference project and is
-copied into this public repository as a safe JSON sample:
-
-- `medications.json`: 5 medications imported from `D:\workDev\medex\packages\db\data\drugs.seed.json`.
-- `diagnoses.json`: small CIE-11-style hierarchy for the recursion demo.
-
-Module #1 demonstrates:
-
-- SQL schema creation
-- seed data loading
-- medication search with `SELECT`
-- related-table dosage lookup
-- drug interaction safety report with `JOIN`
-- CRUD operations: `INSERT`, `UPDATE`, `SELECT`, `DELETE`
-- transaction rollback/commit
-- foreign-key integrity checks
-- automated tests with Node's built-in test runner
-
-Module #2 demonstrates:
-
-- a local Node.js server
-- `medications.json` managed and served by the backend with richer clinical fields
-- a frontend built with HTML, CSS, and JavaScript
-- simplified Medex-style search UI with voice, barcode, and filter controls prepared for later sprints
-- search-first medication results rendered as compact dynamic cards
-- click-to-open medication detail profiles with expandable long sections
-- `.filter()`, `.map()`, and `.find()` array methods
-- Fuse.js fuzzy medication search
-- recursive rendering of a CIE-11-style diagnosis hierarchy
-- basic error handling for API loading, JSON parsing, static files, render failures, and missing fields
-
-The video link for the assignment should be posted in Microsoft Teams.
-
-Software Demo Video: https://www.youtube.com/watch?v=f3Z6WAYmK5Q
-
-# Development Environment
-
-Tools used:
+## Development Environment
 
 - Visual Studio Code
 - Git / GitHub
 - Node.js 24
-- SQLite through Node's built-in `node:sqlite` module
-- Fuse.js loaded in the browser from a CDN
-- Microsoft Teams for posting the video link
+- JavaScript ES modules
+- HTML and CSS
+- Fuse.js for fuzzy search
+- SQLite for the first SQL sprint
 
-Programming language:
+## How To Run
 
-- JavaScript using ES modules (`.mjs`)
-
-No third-party npm packages are required.
-
-# How To Run
-
-Use these commands from the repository root.
-
-PowerShell on this machine blocks `npm.ps1`, so use `npm.cmd`:
+From the project root:
 
 ```bash
-npm.cmd run demo
-npm.cmd run module2
-npm.cmd run demo -- --search warfarina
-npm.cmd run demo -- --list
-npm.cmd run demo -- --integrity
-npm.cmd run demo -- --write
-npm.cmd run demo -- --reset
-npm.cmd test
+npm start
 ```
 
-Git Bash usually works with normal `npm`:
-
-```bash
-npm run demo
-npm run module2
-npm run demo -- --search warfarina
-npm run demo -- --list
-npm run demo -- --integrity
-npm run demo -- --write
-npm run demo -- --reset
-npm test
-```
-
-You can also run the Node file directly:
-
-```bash
-node --no-warnings src/edubba-sql-demo.mjs
-node --no-warnings src/edubba-sql-demo.mjs --write
-```
-
-# Main Scripts
-
-| Command | Purpose |
-| --- | --- |
-| `npm.cmd run demo` | Builds/loads the local DB, searches ibuprofen, shows dosage and JOIN report. |
-| `npm.cmd run demo -- --search warfarina` | Searches a different medication. |
-| `npm.cmd run demo -- --list` | Lists the published medication catalog. |
-| `npm.cmd run demo -- --integrity` | Runs a foreign-key integrity report. |
-| `npm.cmd run demo -- --write` | Runs CRUD operations inside a transaction and rolls back. |
-| `npm.cmd run demo -- --write --commit` | Runs CRUD and commits after deleting demo rows. |
-| `npm.cmd run demo -- --reset` | Recreates the local SQLite database. |
-| `npm.cmd run module2` | Starts the Module #2 local full-stack JavaScript app. |
-| `npm.cmd run web` | Alias for the Module #2 local server. |
-| `npm.cmd test` | Runs automated tests. |
-
-# Module #2 JavaScript App
-
-Run the local server:
-
-```bash
-npm.cmd run module2
-```
-
-Open the app:
+Then open:
 
 ```text
 http://localhost:3000
 ```
 
-Local API endpoints:
+To run the automated checks:
 
-- `GET /api/health`
-- `GET /api/medications`
-- `GET /api/diagnoses`
+```bash
+npm test
+```
 
-The frontend uses `script.js` to fetch JSON data, search with Fuse.js, filter by
-drug class, create compact result cards, and open a full medication profile when
-the user clicks a card. The medication list starts empty until the user enters at
-least two search characters, matching the intended Medex-style search workflow.
-The UI is intentionally simple: a centered search box, recent searches, filter
-toggle, and placeholder controls for voice and barcode features planned for later
-sprints. Long clinical text sections use a `Mostrar mas` / `Mostrar menos`
-control so the profile stays readable.
+## Current Features
 
-Each medication card includes identifiers and clinical fields such as ATC,
-RxNorm, NDC, route, indications, contraindications, adverse effects, mechanism,
-posology, interaction text, WHO essential status, and narrow therapeutic margin
-status.
+- Local Node.js server for frontend and API routes.
+- `medications.json` with 5 sample medications imported from the private Medex
+  reference project.
+- Search-first UI inspired by the real Medex project.
+- Reusable `layout.js` module for the app header, module navigation, user
+  summary, mobile hamburger menu, and footer.
+- Desktop/laptop header shows modules inline; smaller screens collapse modules
+  into a hamburger menu.
+- Responsive layout for phone, tablet, and desktop screen sizes.
+- Voice search, barcode scan, and filter buttons prepared for future sprints.
+- Intelligent fuzzy search, so a typo like `paracetal` can still find
+  `Paracetamol`.
+- Medication cards that open a separate profile page.
+- Medication profile with identifiers, indications, contraindications,
+  mechanism, posology, adverse effects, and interactions.
+- Long medication sections use `Mostrar mas` / `Mostrar menos`.
+- CIE-11 diagnosis hierarchy is still processed with recursion for the module
+  requirement, but it is not shown as a main UI section.
 
-# What The CRUD Script Does
-
-When `--write` is used, the script:
-
-1. `INSERT`: creates a temporary medication.
-2. `INSERT`: creates a dosage guide for that medication.
-3. `UPDATE`: adds dosage details.
-4. `SELECT`: reads the medication joined to the dosage guide.
-5. `DELETE`: deletes the dosage guide.
-6. `DELETE`: deletes the medication.
-7. `ROLLBACK`: undoes the transaction by default.
-8. `VERIFY`: confirms no temporary demo medication remains.
-
-# Project Structure
+## Project Structure
 
 ```text
 .
-|-- README.md
-|-- package.json
 |-- index.html
+|-- medication.html
 |-- script.js
+|-- detail.js
+|-- layout.js
 |-- style.css
+|-- server.mjs
 |-- medications.json
 |-- diagnoses.json
-|-- server.mjs
-|-- context.md
+|-- package.json
 |-- sql
 |   |-- schema.sql
 |   `-- seed.sql
@@ -188,11 +85,16 @@ When `--write` is used, the script:
     `-- module2-data.test.mjs
 ```
 
-# Useful Websites
+## Useful Websites
 
-* [CSE 310 W01 Portfolio Activity](https://byui-cse.github.io/cse310-ww-course/week01/activity_portfolio.html)
-* [Node.js SQLite Documentation](https://nodejs.org/api/sqlite.html)
-* [Node.js HTTP Documentation](https://nodejs.org/api/http.html)
-* [SQLite Documentation](https://www.sqlite.org/docs.html)
-* [Node.js Test Runner Documentation](https://nodejs.org/api/test.html)
-* [Fuse.js Documentation](https://www.fusejs.io/)
+- [Node.js Documentation](https://nodejs.org/api/)
+- [Fuse.js Documentation](https://www.fusejs.io/)
+- [SQLite Documentation](https://www.sqlite.org/docs.html)
+- [CSE 310 Course Activities](https://byui-cse.github.io/cse310-ww-course/)
+
+## Future Work
+
+- Implement real voice search.
+- Implement barcode scanning.
+- Add more medications and stronger clinical data validation.
+- Move from JSON samples to a production database when the course requires it.

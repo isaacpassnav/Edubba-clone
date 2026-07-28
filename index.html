@@ -5,14 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Edubba Clone | Buscador de Medicamentos</title>
     <link rel="stylesheet" href="style.css" />
+    <script src="layout.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
+    <div id="app-header" data-active-module="home"></div>
+
     <main>
       <section class="search-hero" aria-label="Buscador principal">
         <div class="hero-inner">
-          <!-- <span class="status-pill" id="api-status">Connecting</span> -->
           <h1>Referencia farmacologica inteligente</h1>
 
           <div class="search-shell">
@@ -72,15 +74,13 @@
         <div class="screen-reader-metrics">
           <span id="result-count">0</span>
           <span id="interaction-count">0</span>
+          <span id="diagnosis-count">0</span>
         </div>
         <div id="results" class="results-list"></div>
-        <aside id="drug-detail" class="detail-panel"></aside>
-
-        <details class="diagnosis-section">
-          <summary>Jerarquia CIE-11 <span id="diagnosis-count">0</span></summary>
-          <div id="diagnosis-tree" class="diagnosis-tree"></div>
-        </details>
+        <div id="diagnosis-tree" hidden></div>
       </section>
     </main>
+
+    <div id="app-footer"></div>
   </body>
 </html>
