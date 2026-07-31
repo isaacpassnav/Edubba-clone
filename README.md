@@ -1,14 +1,14 @@
-# Edubba Clone
+# Overview
 
-Edubba Clone is a small medical reference project for CSE 310. It is inspired by
-my private Edubba/Medex project, but this repository only uses safe local sample
-data.
+Edubba Clone is a small medical reference project for CSE 310. The purpose is to
+practice how a software engineer can model and display clinical information
+using relational SQL, JavaScript, Node.js, JSON data, and browser DOM updates.
 
 The application runs a local Node.js backend and a browser frontend. The user can
 search medications, filter by drug class, open a medication profile page, and see
 clinical information loaded from JSON.
 
-Software Demo Video: (https://www.youtube.com/watch?v=1OvmTY-ZdBE)
+Software Demo Video: https://www.youtube.com/watch?v=1Hb1FDhIw1Y
 
 ## Development Environment
 
