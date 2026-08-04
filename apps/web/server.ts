@@ -1,19 +1,33 @@
-import { createServer } from "node:http";
+import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import type { ZodType } from "zod";
 
-const ROOT_DIR = fileURLToPath(new URL(".", import.meta.url));
-const PORT = Number.parseInt(process.env.PORT ?? "3000", 10);
+import { readServerEnv } from "./src/config/env.ts";
+import {
+  diagnosisCatalogSchema,
+  medicationCatalogSchema,
+} from "../../packages/clinical/src/validation/schemas.ts";
 
-const contentTypes = {
+const APP_DIR = fileURLToPath(new URL(".", import.meta.url));
+const PUBLIC_DIR = join(APP_DIR, "public");
+const DATA_DIR = resolve(APP_DIR, "../../packages/db/data");
+const { PORT } = readServerEnv();
+
+const contentTypes: Record<string, string> = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
 };
 
-function jsonResponse(response, statusCode, body) {
+interface HttpError extends Error {
+  code?: string;
+  statusCode?: number;
+}
+
+function jsonResponse(response: ServerResponse, statusCode: number, body: unknown): void {
   response.writeHead(statusCode, {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store",
@@ -22,7 +36,7 @@ function jsonResponse(response, statusCode, body) {
   response.end(JSON.stringify(body, null, 2));
 }
 
-function methodAllowed(request, response) {
+function methodAllowed(request: IncomingMessage, response: ServerResponse): boolean {
   if (request.method === "GET" || request.method === "HEAD") {
     return true;
   }
@@ -35,18 +49,10 @@ function methodAllowed(request, response) {
   return false;
 }
 
-function assertArrayPayload(filename, payload) {
-  if (!Array.isArray(payload)) {
-    throw new Error(`${filename} must contain a JSON array.`);
-  }
-}
-
-async function readJsonFile(filename) {
+async function readJsonFile<T>(filename: string, schema: ZodType<T>): Promise<T> {
   try {
-    const raw = await readFile(join(ROOT_DIR, filename), "utf8");
-    const payload = JSON.parse(raw);
-    assertArrayPayload(filename, payload);
-    return payload;
+    const raw = await readFile(join(DATA_DIR, filename), "utf8");
+    return schema.parse(JSON.parse(raw));
   } catch (error) {
     throw new Error(
       `Could not load ${filename}: ${error instanceof Error ? error.message : String(error)}`,
@@ -54,19 +60,25 @@ async function readJsonFile(filename) {
   }
 }
 
-function resolveStaticPath(pathname) {
-  const requested = pathname === "/" ? "/index.html" : pathname;
-  const safePath = normalize(requested).replace(/^(\.\.[/\\])+/, "");
-  const absolutePath = resolve(join(ROOT_DIR, safePath));
+function resolveStaticPath(pathname: string): string {
+  const requested = pathname === "/" ? "index.html" : pathname;
+  const safePath = normalize(requested)
+    .replace(/^(\.\.[/\\])+/, "")
+    .replace(/^[/\\]+/, "");
+  const absolutePath = resolve(join(PUBLIC_DIR, safePath));
 
-  if (!absolutePath.startsWith(resolve(ROOT_DIR))) {
+  if (!absolutePath.startsWith(resolve(PUBLIC_DIR))) {
     throw Object.assign(new Error("Forbidden"), { statusCode: 403 });
   }
 
   return absolutePath;
 }
 
-async function serveStaticFile(pathname, response) {
+async function serveStaticFile(
+  pathname: string,
+  request: IncomingMessage,
+  response: ServerResponse,
+): Promise<void> {
   const absolutePath = resolveStaticPath(pathname);
   const extension = extname(absolutePath);
   const contentType = contentTypes[extension] ?? "application/octet-stream";
@@ -76,10 +88,11 @@ async function serveStaticFile(pathname, response) {
     "Content-Type": contentType,
     "X-Content-Type-Options": "nosniff",
   });
-  response.end(content);
+
+  response.end(request.method === "HEAD" ? undefined : content);
 }
 
-async function handleRequest(request, response) {
+async function handleRequest(request: IncomingMessage, response: ServerResponse): Promise<void> {
   try {
     if (!methodAllowed(request, response)) {
       return;
@@ -88,28 +101,33 @@ async function handleRequest(request, response) {
     const url = new URL(request.url ?? "/", `http://${request.headers.host}`);
 
     if (url.pathname === "/api/health") {
-      jsonResponse(response, 200, { ok: true, service: "edubba-clone-module2" });
+      jsonResponse(response, 200, {
+        ok: true,
+        service: "edubba-clone-module3",
+        language: "typescript",
+      });
       return;
     }
 
     if (url.pathname === "/api/medications") {
-      jsonResponse(response, 200, await readJsonFile("medications.json"));
+      jsonResponse(response, 200, await readJsonFile("medications.json", medicationCatalogSchema));
       return;
     }
 
     if (url.pathname === "/api/diagnoses") {
-      jsonResponse(response, 200, await readJsonFile("diagnoses.json"));
+      jsonResponse(response, 200, await readJsonFile("diagnoses.json", diagnosisCatalogSchema));
       return;
     }
 
-    await serveStaticFile(url.pathname, response);
+    await serveStaticFile(url.pathname, request, response);
   } catch (error) {
-    if (error?.code === "ENOENT") {
+    const httpError = error as HttpError;
+    if (httpError.code === "ENOENT") {
       jsonResponse(response, 404, { error: "Not found" });
       return;
     }
 
-    if (error?.statusCode === 403) {
+    if (httpError.statusCode === 403) {
       jsonResponse(response, 403, { error: "Forbidden" });
       return;
     }
@@ -119,7 +137,7 @@ async function handleRequest(request, response) {
   }
 }
 
-const server = createServer((request, response) => {
+export const server = createServer((request, response) => {
   void handleRequest(request, response);
 });
 
@@ -129,7 +147,7 @@ server.on("error", (error) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Edubba Module 2 running at http://localhost:${PORT}`);
+  console.log(`Edubba TypeScript sprint running at http://localhost:${PORT}`);
   console.log("API: /api/medications, /api/diagnoses, /api/health");
 });
 

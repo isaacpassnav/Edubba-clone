@@ -4,18 +4,35 @@
   "description": "CSE 310 sprint project demos inspired by Edubba.",
   "type": "module",
   "private": false,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "tooling/*"
+  ],
   "scripts": {
-    "start": "node --no-warnings server.mjs",
-    "demo": "node --no-warnings src/edubba-sql-demo.mjs",
-    "demo:list": "node --no-warnings src/edubba-sql-demo.mjs --list",
-    "demo:integrity": "node --no-warnings src/edubba-sql-demo.mjs --integrity",
-    "demo:crud": "node --no-warnings src/edubba-sql-demo.mjs --write",
-    "demo:reset": "node --no-warnings src/edubba-sql-demo.mjs --reset",
-    "web": "node --no-warnings server.mjs",
-    "module2": "node --no-warnings server.mjs",
-    "test": "node --no-warnings --test tests/*.test.mjs"
+    "start": "tsx apps/web/server.ts",
+    "typecheck": "tsc --noEmit",
+    "demo": "node --no-warnings packages/db/src/edubba-sql-demo.mjs",
+    "demo:list": "node --no-warnings packages/db/src/edubba-sql-demo.mjs --list",
+    "demo:integrity": "node --no-warnings packages/db/src/edubba-sql-demo.mjs --integrity",
+    "demo:crud": "node --no-warnings packages/db/src/edubba-sql-demo.mjs --write",
+    "demo:reset": "node --no-warnings packages/db/src/edubba-sql-demo.mjs --reset",
+    "web": "tsx apps/web/server.ts",
+    "module2": "tsx apps/web/server.ts",
+    "module3": "tsx apps/web/server.ts",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "test": "node --import tsx --test \"apps/**/*.test.mjs\" \"packages/**/*.test.mjs\" \"packages/**/*.test.ts\""
   },
   "engines": {
     "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "fuse.js": "^7.1.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.1.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
   }
 }
