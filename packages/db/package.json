@@ -1,0 +1,11 @@
+{
+  "name": "@edubba-clone/db",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node --no-warnings src/edubba-sql-demo.mjs",
+    "demo:crud": "node --no-warnings src/edubba-sql-demo.mjs --write",
+    "test": "node --import tsx --test \"test/*.test.mjs\""
+  }
+}
