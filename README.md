@@ -90,6 +90,9 @@ $env:PORT=3001; npm start
 - Safe `apps/web/.env.example` placeholders are included for future API/database
   integrations without exposing private credentials.
 - `scripts/check-secrets.mjs` helps prevent real secrets from being committed.
+- AES-256-GCM helper functions are included for sensitive application data.
+  User passwords should be handled by an auth provider or password hashing, not
+  stored as reversible text.
 
 ## Project Structure
 
@@ -153,9 +156,21 @@ $env:PORT=3001; npm start
 - [SQLite Documentation](https://www.sqlite.org/docs.html)
 - [CSE 310 Course Activities](https://byui-cse.github.io/cse310-ww-course/)
 
-## Future Work
+## Production Readiness
 
-- Implement real voice search.
-- Implement barcode scanning.
-- Add more medications.
-- Move from JSON samples to a production database when the course requires it.
+This public course repository runs with local JSON data by default so it can be
+tested without private credentials. The production Medex-style architecture is
+prepared through `apps/web/.env.example` and can be connected by providing real
+secrets locally or in the deployment platform.
+
+- Frontend deployment target: Vercel.
+- Backend/API deployment target: Koyeb.
+- Database and auth target: Supabase.
+- Uptime monitoring: UptimeRobot can ping the health endpoint to keep the Koyeb
+  service warm and reduce cold-start waiting time for users.
+- Sensitive application data can be encrypted with AES-256-GCM using the
+  clinical package helper. Real secrets and database URLs must stay outside Git.
+
+Voice search, barcode scanning, and the production medication database are part
+of the full Medex application path. This sprint keeps the local demo stable while
+leaving those integrations ready through environment variables and modular code.

@@ -60,4 +60,15 @@ export const serverEnvSchema = z.object({
     .enum(["development", "test", "production"])
     .default("development"),
   PUBLIC_API_MODE: z.string().default("local-json"),
+  PUBLIC_APP_NAME: z.string().default("Edubba Clone"),
+  NEXT_PUBLIC_API_URL: z.string().url().optional().or(z.literal("")),
+  NEXT_PUBLIC_SUPABASE_URL: z.string().url().optional().or(z.literal("")),
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().optional(),
+  SUPABASE_URL: z.string().url().optional().or(z.literal("")),
+  SUPABASE_ANON_KEY: z.string().optional(),
+  DATABASE_URL: z.string().optional(),
+  ICD_CLIENT_ID: z.string().optional(),
+  ICD_CLIENT_SECRET: z.string().optional(),
+  SENSITIVE_DATA_KEY: z.string().optional(),
+  UPTIMEROBOT_HEALTHCHECK_SECRET: z.string().optional(),
 });

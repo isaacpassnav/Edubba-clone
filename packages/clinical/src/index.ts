@@ -24,3 +24,9 @@ export {
   medicationSourceSchema,
   serverEnvSchema,
 } from "./validation/schemas.ts";
+
+export {
+  decryptSensitiveData,
+  encryptSensitiveData,
+  parseAes256Key,
+} from "./security/sensitive-data.ts";
