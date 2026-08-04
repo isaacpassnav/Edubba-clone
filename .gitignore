@@ -1,7 +1,14 @@
-data/
 node_modules/
+.turbo/
+dist/
+coverage/
+*.log
+packages/db/data/*.sqlite
 __pycache__/
 *.pyc
 .pytest_cache/
 .env
+.env.*
+!.env.example
+!apps/*/.env.example
 context.md

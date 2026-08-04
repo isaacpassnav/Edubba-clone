@@ -1,0 +1,9 @@
+.git
+.turbo
+node_modules
+coverage
+*.log
+.env
+.env.*
+!*.env.example
+packages/db/data/*.sqlite
