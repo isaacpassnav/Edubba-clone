@@ -2,8 +2,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const medications = JSON.parse(await readFile("medications.json", "utf8"));
-const diagnoses = JSON.parse(await readFile("diagnoses.json", "utf8"));
+const medications = JSON.parse(
+  await readFile(new URL("../../../packages/db/data/medications.json", import.meta.url), "utf8"),
+);
+const diagnoses = JSON.parse(
+  await readFile(new URL("../../../packages/db/data/diagnoses.json", import.meta.url), "utf8"),
+);
 
 function countDiagnosisNodes(nodes) {
   return nodes.reduce(

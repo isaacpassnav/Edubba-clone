@@ -1,0 +1,12 @@
+{
+  "name": "@edubba-clone/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx server.ts",
+    "dev": "tsx server.ts",
+    "typecheck": "tsc --noEmit -p ../../tsconfig.json",
+    "test": "node --import tsx --test \"test/*.test.mjs\""
+  }
+}
