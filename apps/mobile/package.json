@@ -1,0 +1,6 @@
+{
+  "name": "@medex/mobile",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Placeholder de la app móvil MEDEX (Expo / React Native). Se inicializa en Fase 2."
+}
