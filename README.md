@@ -1,176 +1,101 @@
-# Overview
+# Edubba — Medical Intelligence Platform
 
-Edubba Clone is a small medical reference project for CSE 310. The purpose is to
-practice how a software engineer can model, validate, search, and display
-clinical information using relational SQL, JavaScript, TypeScript, Node.js, JSON
-data, and browser DOM updates.
-
-The application runs a local Node.js backend and a browser frontend. The user can
-search medications, filter by drug class, open a medication profile page, and see
-clinical information loaded from JSON.
-
-The repository is organized as a small monorepo inspired by the private Medex
-project: `apps` contains runnable applications, `packages` contains shared
-domain/data code, `scripts` contains maintenance utilities, and `tooling`
-contains shared configuration.
+Medical intelligence platform built from Lima with a LATAM/global vision.
+Turborepo monorepo. Intelligent pharmacological reference
+(multimodal medication search, interaction checker, offline-ready).
 
 Software Demo Video: https://www.youtube.com/watch?v=1Hb1FDhIw1Y
 
-## Development Environment
+## What's included
 
-- Visual Studio Code
-- Git / GitHub
-- Node.js 24
-- JavaScript ES modules
-- TypeScript
-- HTML and CSS
-- Fuse.js for fuzzy search
-- Zod for runtime data validation
-- tsx for running TypeScript directly in Node
-- SQLite for the first SQL sprint
-- npm workspaces, with a `pnpm-workspace.yaml` included for future alignment
-  with the full Medex architecture
+- **Next.js 14 frontend** (`apps/web`): App Router, Tailwind, PWA, multimodal
+  search (text, voice via Web Speech API, barcode via ZXing), clinical monographs,
+  drug interactions, clinical calculators, and a vaccination module.
+- **NestJS backend** (`apps/api`): Supabase auth, drug search with pg_trgm,
+  interaction checker, ICD-11 (WHO API) diagnoses, patient encryption
+  (AES-256-GCM), vaccination, anti-scraping quotas, Culqi payments, and Swagger
+  at `/docs`.
+- **Shared packages**: `packages/types` (TS contracts), `packages/ui`
+  (shadcn/ui), `packages/db` (Prisma schema + Supabase client).
+- **Security**: patient data encryption, Row-Level Security on Supabase, rate
+  limiting, abuse bans, and pre-commit secret checks.
 
-## How To Run
+## Setup in 5 steps
 
-From the project root:
+Requirements: Node.js >= 22 and pnpm.
 
 ```bash
-npm start
+# 1. Install pnpm
+npm install -g pnpm
+
+# 2. Install workspace dependencies
+pnpm install
+
+# 3. Copy environment variables (safe placeholders)
+cp apps/web/.env.example apps/web/.env
+cp apps/api/.env.example apps/api/.env
+
+# 4. Verify everything compiles
+pnpm typecheck
+
+# 5. Run web (:3000) + API (:3001) in parallel
+pnpm dev
 ```
 
-Then open:
+- Web: http://localhost:3000
+- API docs (Swagger): http://localhost:3001/docs
+
+> Note: the project is designed to run **locally**. Without real credentials,
+> modules that depend on Supabase/WHO/Culqi respond with a graceful `503 Not
+configured` instead of breaking startup.
+
+## Structure
 
 ```text
-http://localhost:3000
+edubba/
+├── apps/
+│   ├── web/      → Next.js 14 (App Router) + Tailwind — PWA, multimodal search
+│   ├── api/      → NestJS + Swagger — drugs, interactions, ICD-11, patients
+│   └── mobile/   → Expo (placeholder, Phase 2)
+├── packages/
+│   ├── ui/       → shared components (shadcn/ui base)
+│   ├── db/       → Supabase client + Prisma schema + migrations + seed scripts
+│   └── types/    → shared TypeScript contracts (@medex/types)
+├── tooling/
+│   ├── eslint/   → shared ESLint config
+│   └── tsconfig/ → base tsconfigs (next, nest, react-library)
+├── docs/
+│   └── ARCHITECTURE.md
+├── scripts/
+│   └── check-secrets.mjs
+├── .github/      → pnpm-based CI (typecheck + tests)
+└── .githooks/    → local hygiene hooks (secret verification)
 ```
 
-To run the automated checks:
+## Scripts
 
-```bash
-npm test
-```
+| Command                        | Action                         |
+| ------------------------------ | ------------------------------ |
+| `pnpm dev`                     | runs web + api in parallel     |
+| `pnpm build`                   | builds the whole monorepo      |
+| `pnpm lint`                    | ESLint across all packages     |
+| `pnpm typecheck`               | `tsc --noEmit` across the repo |
+| `pnpm test`                    | tests (Vitest)                 |
+| `pnpm --filter @medex/web dev` | web only                       |
+| `pnpm --filter @medex/api dev` | API only                       |
 
-To run TypeScript validation:
+## Security
 
-```bash
-npm run typecheck
-```
-
-If port `3000` is busy, use a different port:
-
-```bash
-$env:PORT=3001; npm start
-```
-
-## Current Features
-
-- Local Node.js server for frontend and API routes.
-- TypeScript server entry point in `apps/web/server.ts`.
-- Strict TypeScript configuration in `tsconfig.json`.
-- Runtime JSON validation with Zod before the API sends medication or diagnosis
-  data.
-- `packages/db/data/medications.json` with 5 sample medications imported from
-  the private Medex reference project.
-- Search-first UI inspired by the real Medex project.
-- Reusable `layout.js` module for the app header, module navigation, user
-  summary, mobile hamburger menu, and footer.
-- Desktop/laptop header shows modules inline; smaller screens collapse modules
-  into a hamburger menu.
-- Responsive layout for phone, tablet, and desktop screen sizes.
-- Voice search, barcode scan, and filter buttons prepared for future sprints.
-- Intelligent fuzzy search, so a typo like `paracetal` can still find
-  `Paracetamol`.
-- Medication cards that open a separate profile page.
-- Medication profile with identifiers, indications, contraindications,
-  mechanism, posology, adverse effects, and interactions.
-- Long medication sections use `Mostrar mas` / `Mostrar menos`.
-- CIE-11 diagnosis hierarchy is still processed with recursion for the module
-  requirement, but it is not shown as a main UI section.
-- Safe `apps/web/.env.example` placeholders are included for future API/database
-  integrations without exposing private credentials.
-- `scripts/check-secrets.mjs` helps prevent real secrets from being committed.
-- AES-256-GCM helper functions are included for sensitive application data.
-  User passwords should be handled by an auth provider or password hashing, not
-  stored as reversible text.
-
-## Project Structure
-
-```text
-.
-|-- apps
-|   `-- web
-|       |-- public
-|       |   |-- index.html
-|       |   |-- medication.html
-|       |   |-- script.js
-|       |   |-- detail.js
-|       |   |-- layout.js
-|       |   `-- style.css
-|       |-- src
-|       |   `-- config
-|       |       `-- env.ts
-|       |-- test
-|       |   `-- module2-data.test.mjs
-|       |-- .env.example
-|       `-- server.ts
-|-- docs
-|   `-- ARCHITECTURE.md
-|-- .github
-|   `-- workflows
-|       `-- ci.yml
-|-- .githooks
-|   `-- pre-commit
-|-- packages
-|   |-- clinical
-|   |   |-- src
-|   |   |   |-- search
-|   |   |   |-- types
-|   |   |   `-- validation
-|   |   `-- test
-|   `-- db
-|       |-- data
-|       |   |-- diagnoses.json
-|       |   `-- medications.json
-|       |-- sql
-|       |   |-- schema.sql
-|       |   `-- seed.sql
-|       |-- src
-|       `-- test
-|-- scripts
-|   `-- check-secrets.mjs
-|-- tooling
-|   `-- tsconfig
-|-- package.json
-|-- pnpm-workspace.yaml
-|-- tsconfig.json
-`-- turbo.json
-```
+- Real `.env` files are ignored; only `.env.example` files are versioned.
+- `scripts/check-secrets.mjs` prevents accidental secret commits.
+- AES-256-GCM encryption for sensitive patient data.
+- Rate limiting and anti-scraping on the API.
 
 ## Useful Websites
 
-- [Node.js Documentation](https://nodejs.org/api/)
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+- [Next.js Documentation](https://nextjs.org/docs)
+- [NestJS Documentation](https://docs.nestjs.com/)
+- [Prisma Documentation](https://www.prisma.io/docs)
 - [Zod Documentation](https://zod.dev/)
-- [Fuse.js Documentation](https://www.fusejs.io/)
-- [SQLite Documentation](https://www.sqlite.org/docs.html)
 - [CSE 310 Course Activities](https://byui-cse.github.io/cse310-ww-course/)
-
-## Production Readiness
-
-This public course repository runs with local JSON data by default so it can be
-tested without private credentials. The production Medex-style architecture is
-prepared through `apps/web/.env.example` and can be connected by providing real
-secrets locally or in the deployment platform.
-
-- Frontend deployment target: Vercel.
-- Backend/API deployment target: Koyeb.
-- Database and auth target: Supabase.
-- Uptime monitoring: UptimeRobot can ping the health endpoint to keep the Koyeb
-  service warm and reduce cold-start waiting time for users.
-- Sensitive application data can be encrypted with AES-256-GCM using the
-  clinical package helper. Real secrets and database URLs must stay outside Git.
-
-Voice search, barcode scanning, and the production medication database are part
-of the full Medex application path. This sprint keeps the local demo stable while
-leaving those integrations ready through environment variables and modular code.
