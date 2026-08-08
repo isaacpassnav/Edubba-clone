@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MEDEX">
+  <!-- Fondo slate (token background #0B1220), esquinas con safe-area para maskable. -->
+  <rect width="512" height="512" rx="96" fill="#0B1220"/>
+  <!-- Cruz médica teal (token primary #14B8A6) centrada dentro del safe zone. -->
+  <g fill="#14B8A6">
+    <rect x="216" y="128" width="80" height="256" rx="20"/>
+    <rect x="128" y="216" width="256" height="80" rx="20"/>
+  </g>
+</svg>

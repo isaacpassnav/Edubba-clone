@@ -1,12 +1,44 @@
 {
-  "name": "@edubba-clone/web",
-  "version": "1.0.0",
+  "name": "@medex/web",
+  "version": "0.1.0",
   "private": true,
-  "type": "module",
   "scripts": {
-    "start": "tsx server.ts",
-    "dev": "tsx server.ts",
-    "typecheck": "tsc --noEmit -p ../../tsconfig.json",
-    "test": "node --import tsx --test \"test/*.test.mjs\""
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@ducanh2912/next-pwa": "^10.2.9",
+    "@medex/db": "workspace:*",
+    "@medex/types": "workspace:*",
+    "@medex/ui": "workspace:*",
+    "@sentry/nextjs": "^10.62.0",
+    "@supabase/ssr": "^0.12.0",
+    "@supabase/supabase-js": "^2.108.0",
+    "@zxing/browser": "^0.1.5",
+    "@zxing/library": "^0.21.3",
+    "lucide-react": "^0.445.0",
+    "next": "^14.2.13",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@medex/tsconfig": "workspace:*",
+    "@types/node": "^20.16.5",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitest/coverage-v8": "^2.1.1",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.13",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.12",
+    "typescript": "^5.5.4",
+    "vitest": "^2.1.1"
   }
 }

@@ -1,0 +1,21 @@
+{
+  "name": "Edubba — Plataforma de Inteligencia Médica",
+  "short_name": "Edubba",
+  "description": "Referencia farmacológica inteligente para profesionales de salud: búsqueda de fármacos, interacciones y calculadoras, con soporte offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "es",
+  "dir": "ltr",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
