@@ -1,0 +1,78 @@
+[
+  {
+    "code": "01",
+    "title": "Ciertas enfermedades infecciosas o parasitarias",
+    "children": [
+      {
+        "code": "1A00",
+        "title": "Colera",
+        "children": [
+          {
+            "code": "1A00.0",
+            "title": "Colera por Vibrio cholerae 01, biotipo cholerae",
+            "children": []
+          },
+          {
+            "code": "1A00.1",
+            "title": "Colera por Vibrio cholerae 01, biotipo eltor",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "06",
+    "title": "Trastornos mentales, del comportamiento o del neurodesarrollo",
+    "children": [
+      {
+        "code": "6A60",
+        "title": "Trastorno bipolar tipo I",
+        "children": [
+          {
+            "code": "6A60.0",
+            "title": "Trastorno bipolar tipo I, episodio actual hipomaniaco",
+            "children": []
+          },
+          {
+            "code": "6A60.1",
+            "title": "Trastorno bipolar tipo I, episodio actual maniaco",
+            "children": []
+          }
+        ]
+      },
+      {
+        "code": "6A70",
+        "title": "Episodio depresivo",
+        "children": [
+          {
+            "code": "6A70.0",
+            "title": "Episodio depresivo leve",
+            "children": []
+          },
+          {
+            "code": "6A70.1",
+            "title": "Episodio depresivo moderado",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "BA00",
+    "title": "Hipertension esencial",
+    "children": [
+      {
+        "code": "BA00.0",
+        "title": "Hipertension esencial primaria",
+        "children": []
+      },
+      {
+        "code": "BA00.1",
+        "title": "Hipertension esencial con compromiso cardiaco",
+        "children": []
+      }
+    ]
+  }
+]
