@@ -1,6 +1,6 @@
 {
-  "name": "@edubba-clone/tsconfig",
-  "version": "1.0.0",
+  "name": "@medex/tsconfig",
+  "version": "0.0.0",
   "private": true,
-  "type": "module"
+  "files": ["base.json", "nextjs.json", "nestjs.json", "react-library.json"]
 }

@@ -1,14 +1,53 @@
+# dependencies
 node_modules/
-.turbo/
+.pnpm-store/
+
+# builds
 dist/
-coverage/
-*.log
-packages/db/data/*.sqlite
-__pycache__/
-*.pyc
-.pytest_cache/
+build/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+
+# PWA — service worker generado por @ducanh2912/next-pwa (solo build de prod)
+apps/web/public/sw.js
+apps/web/public/sw.js.map
+apps/web/public/workbox-*.js
+apps/web/public/workbox-*.js.map
+apps/web/public/fallback-*.js
+apps/web/public/swe-worker-*.js
+
+# env
 .env
 .env.*
 !.env.example
-!apps/*/.env.example
+
+# logs
+*.log
+npm-debug.log*
+seed-errors.json
+fetch-errors.json
+cima-errors.json
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# test
+coverage/
+playwright-report/
+test-results/
+
+# prisma
+packages/db/prisma/*.db
+
+# python (legacy module 3 demo)
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# contexto de continuidad
 context.md

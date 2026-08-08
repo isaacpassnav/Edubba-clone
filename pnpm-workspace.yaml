@@ -2,3 +2,15 @@ packages:
   - "apps/*"
   - "packages/*"
   - "tooling/*"
+
+# Scripts de postinstall permitidos. prisma/@prisma/engines descargan los query
+# engines (los usa `backend` al implementar el schema, Prompt 1.2); unrs-resolver
+# es el binario nativo del resolver de eslint; @nestjs/core solo imprime soporte.
+allowBuilds:
+  "@nestjs/core": true
+  "@prisma/client": true
+  "@prisma/engines": true
+  '@sentry/cli': true
+  esbuild: true
+  prisma: true
+  unrs-resolver: true
