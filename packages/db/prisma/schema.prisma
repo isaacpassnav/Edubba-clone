@@ -1,0 +1,1261 @@
+// MEDEX — Schema Prisma (Fase 1: Referencia Farmacológica Inteligente).
+//
+// Modelos: Drug, DosageGuide, DrugInteraction, User, SearchLog.
+// Contrato de tipos: debe mantenerse consistente con `@medex/types`
+// (packages/types/src/index.ts). Nombres de campo en snake_case en inglés.
+//
+// DECISIÓN relación-vs-Json (Fase 1, prioriza simplicidad de búsqueda):
+//   - brand_names: se modela como Json (array de { country, name }) para reflejar
+//     el tipo `BrandName[]` de @medex/types sin crear una tabla extra. Además se
+//     mantiene un campo plano `brand_names_search String[]` (solo los nombres)
+//     que SÍ se puede indexar con GIN para array search rápido. Mantener ambos
+//     sincronizados en la capa de ingesta/servicio.
+//   - adverse_effects: se modela como Json (array de { description, classification })
+//     reflejando `AdverseEffect[]`. No requiere búsqueda indexada en Fase 1, así
+//     que una tabla relacional sería sobre-ingeniería; Json mantiene el contrato
+//     de tipos y simplifica lectura/escritura de la ficha completa.
+// Una migración futura puede promover estos campos a tablas relacionales si la
+// búsqueda por marca/efecto exige joins o normalización.
+
+generator client {
+  provider        = "prisma-client-js"
+  // Necesario para declarar `extensions` (pg_trgm) en el datasource.
+  previewFeatures = ["postgresqlExtensions"]
+  // native = dev local (Windows); debian-openssl-3.0.x = runtime Docker/Koyeb (bookworm).
+  binaryTargets   = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [pg_trgm]
+}
+
+// --- Enums (campos enumerados, consistentes con @medex/types) ---
+
+/// Severidad de una interacción farmacológica.
+/// Nota: el tipo TS incluye "none", pero en DrugInteraction una fila siempre
+/// representa una interacción existente, por lo que el enum de severidad
+/// almacenado arranca en "mild". "none" se resuelve en la capa de API cuando
+/// no hay fila para un par de fármacos.
+enum InteractionSeverity {
+  mild
+  moderate
+  severe
+  contraindicated
+}
+
+/// Población destino de una guía de dosificación.
+enum DosagePopulation {
+  adult
+  pediatric
+  elderly
+  renal
+  hepatic
+}
+
+/// Fuente de evidencia de una interacción.
+enum InteractionEvidenceSource {
+  RxNorm
+  DrugBank
+  manual
+}
+
+/// Estado de publicación/revisión de un fármaco en el flujo de staging.
+/// pending: en revisión; OCULTO del público.
+/// published: aprobado y visible (default para el catálogo existente).
+/// rejected: descartado por el admin; oculto.
+enum DrugReviewStatus {
+  pending
+  published
+  rejected
+}
+
+/// Modalidad usada en una búsqueda.
+enum SearchType {
+  text
+  voice
+  barcode
+}
+
+/// Rol de un usuario en la plataforma.
+enum UserRole {
+  professional
+  student
+  admin
+}
+
+/// Profesión de un usuario profesional.
+enum Profession {
+  nurse
+  physician
+  pharmacist
+  /// Cubre psicólogos y psiquiatras (módulo mental_health en Fase 2).
+  psychologist
+  other
+}
+
+/// País LATAM soportado para localización de nombres comerciales.
+enum Country {
+  PE
+  AR
+  CO
+  MX
+}
+
+/// Plan de suscripción del usuario.
+/// - trial: prueba de 7 días con acceso TOTAL (gating efectivo = ilimitado mientras
+///   trial_ends_at esté en el futuro). Al expirar → solo core con cuota diaria.
+/// - estudiante: núcleo (fármacos, calculadoras, escalas, interacciones). Sin cuota.
+/// - profesional: estudiante + módulos premium de la profesión del usuario. Sin cuota.
+/// - ilimitado: acceso a TODOS los módulos de TODAS las profesiones. Sin cuota.
+enum Plan {
+  trial
+  estudiante
+  profesional
+  ilimitado
+}
+
+/// Proveedor/medio de la suscripción de pago.
+/// - culqi_card: suscripción recurrente mensual vía tarjeta (Culqi Subscriptions).
+/// - culqi_yape_oneoff: cargo único Yape que otorga Pro por 30 días (no recurrente).
+enum SubscriptionProvider {
+  culqi_card
+  culqi_yape_oneoff
+}
+
+/// Estado de una suscripción o pase de MEDEX.
+/// - pending_confirmation: checkout aceptado, esperando confirmación del webhook.
+/// - active: vigente (plan promovido a Pro).
+/// - past_due: cobro recurrente falló; en período de gracia hasta current_period_end.
+/// - canceled: cancelada por el usuario o por Culqi tras reintentos fallidos.
+/// - expired: pase Yape vencido (current_period_end < ahora) sin renovación.
+enum SubscriptionStatus {
+  pending_confirmation
+  active
+  past_due
+  canceled
+  expired
+}
+
+// ---------------------------------------------------------------------------
+// Libro de Reclamaciones Virtual (INDECOPI)
+// ---------------------------------------------------------------------------
+
+/// Tipo de registro: disconformidad con el bien/servicio (RECLAMO) o malestar
+/// por la atención recibida sin implicar el servicio en sí (QUEJA).
+enum ComplaintType {
+  RECLAMO
+  QUEJA
+}
+
+/// Estado de atención del reclamo o queja.
+enum ComplaintStatus {
+  PENDIENTE
+  RESPONDIDO
+}
+
+/// Tipo de documento de identidad del consumidor (INDECOPI).
+enum ConsumerDocumentType {
+  DNI
+  CE
+}
+
+// ---------------------------------------------------------------------------
+// Propuestas de fármaco (revisión tipo control de versiones / "PR")
+// ---------------------------------------------------------------------------
+
+/// Sexo del paciente (campo clínico de baja cardinalidad; no identifica por sí solo).
+enum PatientSex {
+  male
+  female
+  intersex
+  unknown
+}
+
+/// Método por el que se recogió el consentimiento informado del paciente.
+enum ConsentMethod {
+  verbal_in_session
+  written_signed
+  digital
+}
+
+/// Acción auditada sobre un paciente (log inmutable de accesos/cambios).
+enum PatientAccessAction {
+  create
+  view
+  update
+  archive
+  consent_grant
+  consent_revoke
+  access_denied
+}
+
+/// Tipo de nota de sesión (plantilla de consulta clínica).
+enum SessionNoteType {
+  primera_evaluacion
+  seguimiento
+  crisis
+  alta
+}
+
+/// Nivel de riesgo suicida evaluado en una sesión (seguridad en salud mental).
+enum SuicideRiskLevel {
+  none
+  low
+  moderate
+  high
+}
+
+/// Tipo de propuesta: editar un fármaco existente o proponer uno nuevo.
+enum DrugProposalKind {
+  edit
+  new_drug
+}
+
+// ---------------------------------------------------------------------------
+// Feedback / Soporte in-app
+// ---------------------------------------------------------------------------
+
+/// Tipo de feedback enviado por el usuario.
+/// - bug: reporte de error o comportamiento inesperado.
+/// - sugerencia: mejora o funcionalidad propuesta.
+/// - rating: valoración con estrella (1-5) y comentario opcional.
+enum FeedbackType {
+  bug
+  sugerencia
+  rating
+}
+
+/// Estado de revisión del feedback por el equipo de MEDEX.
+/// - nuevo: recién recibido, pendiente de atención.
+/// - revisado: ya fue leído y/o procesado por un admin.
+enum FeedbackStatus {
+  nuevo
+  revisado
+}
+
+/// Estado de una propuesta en la cola del super admin.
+/// pending: esperando decisión; approved: aplicada; rejected: descartada.
+enum DrugProposalStatus {
+  pending
+  approved
+  rejected
+}
+
+/// Etapa del ciclo de vida en que aplica la vacuna (esquema PAI Perú / OMS).
+/// El orden canónico de presentación en la UI es el orden declarado aquí.
+enum VaccineLifeCourse {
+  prenatal
+  child
+  adolescent
+  young_adult
+  adult
+  older_adult
+  special_risk
+}
+
+/// Tipo de dosis en el esquema de vacunación.
+enum VaccineDoseKind {
+  primary
+  booster
+  single
+  annual
+  catch_up
+}
+
+/// Estado de publicación de una entrada del calendario de vacunación.
+/// - pending:   en revisión; no visible para el usuario final.
+/// - published: verificada y visible en el calendario.
+enum VaccineScheduleStatus {
+  pending
+  published
+}
+
+// --- Modelos ---
+
+/// Medicamento — entidad central de MEDEX.
+model Drug {
+  id          String @id @default(uuid())
+  /// Identificador médico interno (prefijo med_ por convención de datos sensibles).
+  med_drug_id String @unique
+
+  generic_name String
+
+  /// Nombres comerciales por país: Json con array de { country: Country, name: string }.
+  /// Refleja `BrandName[]` de @medex/types. Default array vacío.
+  brand_names Json @default("[]")
+
+  /// Proyección plana de los nombres comerciales (solo `name`) para array search
+  /// con índice GIN. Debe mantenerse sincronizada con `brand_names` en ingesta.
+  brand_names_search String[] @default([])
+
+  atc_code   String?
+  rxnorm_id  String?
+  digemid_id String?
+  ndc_code   String?
+
+  mechanism         String?
+  indications       String[] @default([])
+  contraindications String[] @default([])
+
+  /// Efectos adversos clasificados: Json con array de
+  /// { description: string, classification: common|rare|serious }.
+  /// Refleja `AdverseEffect[]` de @medex/types.
+  adverse_effects Json @default("[]")
+
+  pregnancy_category String?
+  lactation_safety   String?
+  /// Posología en texto libre (ficha técnica CIMA 4.2).
+  posology           String?
+  /// Interacciones en texto libre (ficha técnica CIMA 4.5).
+  interactions_text  String?
+
+  // ── Modelo ESTRUCTURADO (CIMA) — aditivo (migración 0016) ──────────────────
+  // NULL = aún no estructurado; el render cae a los campos planos de arriba.
+  /// Efectos adversos agrupados por sistema/órgano: Json con array de
+  /// { system, effects: [{ description, frequency, serious }] }. Refleja
+  /// `AdverseEffectGroup[]` de @medex/types. NULL si no estructurado.
+  adverse_effect_groups     Json?
+  /// Posología por población: Json con array de { population, text }.
+  /// Refleja `PosologySection[]` de @medex/types. NULL si no estructurado.
+  posology_sections         Json?
+  /// Embarazo (texto separado, con formato). NULL si no estructurado.
+  pregnancy                 String?
+  /// Lactancia (texto separado, con formato). NULL si no estructurado.
+  lactation                 String?
+  therapeutic_margin_narrow Boolean  @default(false)
+  drug_class                String?
+  route_of_administration   String[] @default([])
+  is_essential_who          Boolean  @default(false)
+
+  /// Clasificación psiquiátrica del fármaco (ej. "Antidepresivo", "Antipsicótico").
+  /// NULL si el fármaco no es un psicofármaco. Asignado por el script tag-psychotropics.ts.
+  /// Texto libre (no enum) para facilitar nuevas categorías en fases futuras sin DDL adicional.
+  psychotropic_class String?
+
+  // ── Perfil psiquiátrico (módulo mental_health) ──────────────────────────
+  // Datos clínicos de alto valor que NO trae la ficha CIMA genérica.
+  // Poblados por el script enrich-psychotropics.ts. NULL = sin dato curado.
+  /// Inicio de acción terapéutica (ej. "2-4 semanas para efecto antidepresivo pleno").
+  onset_of_action          String?
+  /// Semivida de eliminación (t½). Sustenta el riesgo de discontinuación.
+  half_life                String?
+  /// Síndrome de discontinuación/retirada y su manejo (descenso gradual, etc.).
+  discontinuation_syndrome String?
+  /// Equivalencia de dosis (benzo→diazepam, antipsicótico→clorpromazina, etc.).
+  dose_equivalence         String?
+  /// Controles requeridos (litemia, hemograma en clozapina, QTc, tiroides/renal).
+  monitoring               String?
+
+  /// Estado de publicación/revisión — controla la visibilidad pública.
+  /// pending/rejected → OCULTO en búsqueda y listas públicas.
+  /// published → visible (default para el catálogo existente).
+  review_status DrugReviewStatus @default(published)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  /// Versión para control optimista de concurrencia / trazabilidad de ficha.
+  version    Int      @default(1)
+
+  // Relaciones
+  dosage_guides     DosageGuide[]
+  interactions_as_a DrugInteraction[] @relation("DrugA")
+  interactions_as_b DrugInteraction[] @relation("DrugB")
+  drug_review       DrugReview?
+  drug_proposals    DrugProposal[]
+
+  // Índices normales requeridos por el Prompt 1.2.
+  // Los índices GIN (pg_trgm en generic_name y array en brand_names_search) se
+  // crean por SQL en la migración (Prisma no expresa gin_trgm_ops).
+  @@index([generic_name])
+  @@index([atc_code])
+  @@index([rxnorm_id])
+  @@index([digemid_id])
+  @@map("drugs")
+}
+
+/// Guía de dosificación para una población específica de un fármaco.
+model DosageGuide {
+  id      String @id @default(uuid())
+  drug_id String
+  drug    Drug   @relation(fields: [drug_id], references: [id], onDelete: Cascade)
+
+  population     DosagePopulation
+  dose_min       Float?
+  dose_max       Float?
+  unit           String
+  frequency      String?
+  route          String?
+  special_notes  String?
+  evidence_level String?
+
+  @@index([drug_id])
+  @@map("dosage_guides")
+}
+
+/// Interacción entre dos fármacos.
+model DrugInteraction {
+  id        String @id @default(uuid())
+  drug_a_id String
+  drug_b_id String
+  drug_a    Drug   @relation("DrugA", fields: [drug_a_id], references: [id], onDelete: Cascade)
+  drug_b    Drug   @relation("DrugB", fields: [drug_b_id], references: [id], onDelete: Cascade)
+
+  severity        InteractionSeverity
+  mechanism       String?
+  clinical_effect String?
+  management      String?
+  evidence_source InteractionEvidenceSource
+
+  // Un par de fármacos no debe duplicarse.
+  @@unique([drug_a_id, drug_b_id])
+  @@index([drug_a_id])
+  @@index([drug_b_id])
+  @@map("drug_interactions")
+}
+
+/// Usuario de la plataforma.
+/// El `id` es el auth.uid de Supabase (UUID); lo seteamos en el provisioning
+/// de la API (ensureUser) — NO tiene @default porque Supabase lo asigna.
+model User {
+  id            String      @id
+  email         String      @unique
+  full_name     String?
+  role          UserRole    @default(professional)
+  country       Country?
+  profession    Profession?
+  /// Universidad del usuario — solo para role=student. NULL para profesionales.
+  university    String?
+  plan          Plan        @default(trial)
+  /// Fin del período de trial (ISO timestamptz). NULL si el usuario no tiene trial activo.
+  /// Cuando es NOT NULL y > NOW() → trial activo (acceso efectivo = ilimitado).
+  trial_ends_at DateTime?   @db.Timestamptz(6)
+  /// Flag anti-doble-trial: true = el email ya consumió su único trial.
+  /// El registro autoritativo de uso está en `trial_redemptions`.
+  trial_used    Boolean     @default(false)
+  /// Super admin: acceso completo al panel /admin (publicar, rechazar).
+  /// SEGURIDAD: solo se activa por DDL/script privilegiado, NUNCA desde el cliente.
+  is_admin      Boolean     @default(false)
+  /// Médico revisor: puede sugerir cambios en fichas, NO puede publicar.
+  /// SEGURIDAD: solo se activa por DDL/script privilegiado, NUNCA desde el cliente.
+  is_reviewer   Boolean     @default(false)
+  /// Ban temporal por actividad inusual (anti-scraping).
+  /// NULL = cuenta normal. Futuro = ban activo: BanGuard rechaza peticiones
+  /// mientras NOW() < banned_until. Se activa en tryConsumeSearch cuando
+  /// daily_usage.over_limit_attempts cruza ABUSE_BAN_THRESHOLD (env, default 30).
+  banned_until  DateTime?   @db.Timestamptz(6)
+  created_at    DateTime    @default(now())
+  updated_at    DateTime    @updatedAt
+
+  // Relación con el registro de uso diario para cuota de búsquedas.
+  usage DailyUsage[]
+
+  // Relación con suscripciones/pases de pago (Culqi).
+  subscriptions Subscription[]
+
+  @@map("users")
+}
+
+/// Registro de uso diario de búsquedas por usuario.
+/// Permite implementar la cuota (DEMO_DAILY_SEARCH_LIMIT) sin depender de Redis.
+/// Un fallo en el upsert nunca debe bloquear la búsqueda (best-effort en conteo).
+model DailyUsage {
+  id           String   @id @default(uuid())
+  user_id      String
+  user         User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  /// Fecha del día (solo DATE, sin hora) en UTC.
+  day          DateTime @db.Date
+  search_count Int      @default(0)
+  /// Contador de intentos SOBRE el límite diario (anti-scraping).
+  /// Distinto de search_count: solo se incrementa cuando el usuario ya agotó
+  /// su cuota y vuelve a intentar. Sin tope: queremos el conteo real de abuso.
+  /// Reset implícito cada día (la fila es nueva para cada (user_id, day)).
+  over_limit_attempts Int @default(0)
+  /// Renovaciones de cuota concedidas hoy por "CAPTCHA step-up".
+  /// Cada CAPTCHA (Turnstile) válido sube el techo efectivo en un bloque
+  /// (= límite base del usuario): techo = limite_base * (1 + captcha_renewals),
+  /// hasta CAPTCHA_RENEWAL_MAX (env). search_count NO se resetea.
+  captcha_renewals Int @default(0)
+
+  @@unique([user_id, day])
+  @@index([user_id])
+  @@map("daily_usage")
+}
+
+/// Uso diario de búsquedas POR (cuenta demo + IP) — anti-scraping de la demo compartida.
+///
+/// PROBLEMA: las cuentas demo (DEMO_EMAILS) se comparten con mucha gente. La cuota
+/// por cuenta (daily_usage) es compartida: un solo scraper la agota y deja sin
+/// servicio a todos. Con esta tabla, cada IP que usa una cuenta demo recibe su
+/// propio cap (DEMO_SEARCH_DAILY_LIMIT): 10 personas en 10 IPs no chocan, y un
+/// scraper en 1 IP se topa solo, sin afectar a los demás.
+///
+/// Persistida en DB (no in-memory) para SOBREVIVIR los cold-starts de Koyeb free:
+/// un contador en memoria se resetearía a cero en cada arranque (scale-to-zero),
+/// dándole al scraper cupo nuevo gratis.
+///
+/// Solo se escribe para cuentas demo (resto de cuentas siguen usando daily_usage).
+/// RLS deny-by-default (ver migración 0026): nunca expuesta vía PostgREST.
+model IpDailyUsage {
+  id           String   @id @default(uuid())
+  user_id      String
+  /// IP del cliente (req.ip con `trust proxy` aplicado). Texto: soporta IPv4/IPv6.
+  ip           String
+  /// Fecha del día (solo DATE, sin hora) en UTC.
+  day          DateTime @db.Date
+  search_count Int      @default(0)
+  /// Intentos SOBRE el cap por IP (anti-scraping). Alimenta el ban de IP cuando
+  /// cruza ABUSE_IP_BAN_THRESHOLD. Reset implícito cada día (fila por (user_id, ip, day)).
+  over_limit_attempts Int @default(0)
+  /// Renovaciones de cuota por "CAPTCHA step-up" para esta (cuenta demo + IP).
+  /// Mismo significado que daily_usage.captcha_renewals: cada CAPTCHA válido sube
+  /// el techo efectivo por IP en un bloque (DEMO_SEARCH_DAILY_LIMIT), hasta el tope.
+  captcha_renewals Int @default(0)
+
+  @@unique([user_id, ip, day])
+  @@index([ip])
+  @@map("ip_daily_usage")
+}
+
+/// IP baneada temporalmente por patrón NO humano (anti-scraping POR IP).
+///
+/// banned_until en el futuro = ban activo: IpBanGuard rechaza con 403 TODA petición
+/// desde esa IP mientras dure (no solo búsquedas demo). Se setea cuando los intentos
+/// sobre el cap por IP cruzan ABUSE_IP_BAN_THRESHOLD (flujo advertir→bloquear).
+/// El ban es temporal y de duración fija (ABUSE_IP_BAN_HOURS) — auditable y predecible.
+/// RLS deny-by-default (ver migración 0026).
+model BannedIp {
+  /// PK = la IP. Garantiza una sola fila de ban vigente por IP (upsert idempotente).
+  ip           String   @id
+  banned_until DateTime @db.Timestamptz(6)
+  /// Motivo del ban (texto corto para auditoría; SIN PII ni términos de búsqueda).
+  reason       String?
+  created_at   DateTime @default(now())
+
+  @@index([banned_until])
+  @@map("banned_ips")
+}
+
+/// Log de búsqueda anonimizado — NUNCA contiene user_id (privacidad).
+model SearchLog {
+  id           String     @id @default(uuid())
+  query        String
+  search_type  SearchType
+  result_count Int
+  user_country Country?
+  created_at   DateTime   @default(now())
+
+  @@index([created_at])
+  @@map("search_logs")
+}
+
+/// Suscripción o pase de pago de un usuario en MEDEX.
+///
+/// Cubre dos tipos de pago Culqi:
+///   - culqi_card: suscripción recurrente mensual. Culqi gestiona la renovación
+///     y notifica vía webhook. La API promueve el plan SOLO al recibir el webhook.
+///   - culqi_yape_oneoff: cargo único Yape = 30 días de Pro. Se activa en el mismo
+///     checkout (no requiere webhook); current_period_end = now + 30 días.
+///
+/// SEGURIDAD:
+///   - amount_cents es Int (no Float): evita errores de punto flotante en dinero.
+///   - culqi_subscription_id es UNIQUE: protege contra registros duplicados.
+///   - Los campos culqi_* son solo IDs de referencia (nunca datos de tarjeta).
+///   - RLS habilitado; el acceso directo vía PostgREST queda denegado.
+model Subscription {
+  id      String @id @default(uuid())
+  user_id String
+  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  provider    SubscriptionProvider
+  target_plan Plan                 @default(profesional)
+  status      SubscriptionStatus   @default(pending_confirmation)
+
+  /// ID del customer en Culqi (cus_...). Se crea en el checkout con tarjeta.
+  culqi_customer_id     String?
+  /// ID de la tarjeta tokenizada en Culqi (crd_...).
+  culqi_card_id         String?
+  /// ID de la suscripción recurrente en Culqi (sxn_...). UNIQUE para evitar duplicados.
+  culqi_subscription_id String? @unique
+  /// ID del plan en Culqi referenciado en la suscripción.
+  culqi_plan_id         String?
+
+  /// Fin del período pagado (hasta aquí se mantiene el plan aunque se cancele).
+  current_period_end DateTime?
+
+  /// Monto en céntimos de la moneda (Int — nunca Float para dinero).
+  amount_cents Int
+  /// Moneda ISO 4217 (ej. "PEN").
+  currency     String @default("PEN")
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([user_id])
+  @@index([status])
+  @@map("subscriptions")
+}
+
+/// Revisión de ficha en staging (una fila por fármaco en revisión).
+///
+/// Flujo:
+///   1. El script flag-pending-english.ts detecta fármacos en inglés,
+///      crea/actualiza la fila con source_en + proposed y marca pending.
+///   2. El médico revisor lee source_en vs proposed en el panel admin,
+///      guarda su borrador en `suggestion` junto con `reviewer_action` y `reviewer_note`.
+///   3. El super admin decide qué versión publicar (proposed / suggestion / custom)
+///      y ejecuta el publish: aplica el contenido al Drug y marca published.
+///      O rechaza: marca rejected en Drug y en DrugReview.
+///
+/// AUDITORÍA: la fila NO se borra tras la decisión — es el log de la revisión.
+/// reviewer_id y decided_by son FK blandas (sin REFERENCES) para no bloquear
+/// si el usuario cambia de rol o es desactivado en el futuro.
+model DrugReview {
+  id      String @id @default(uuid())
+  /// FK al fármaco en revisión. UNIQUE: una sola revisión activa por fármaco.
+  drug_id String @unique
+  drug    Drug   @relation(fields: [drug_id], references: [id], onDelete: Cascade)
+
+  /// Texto fuente original en inglés (FDA/OpenFDA) — para comparación en el panel.
+  /// Serializado como DrugFichaContent de @medex/types.
+  source_en Json
+
+  /// Versión propuesta en español (curada por IA/bot médico) — base de decisión.
+  /// Serializado como DrugFichaContent de @medex/types.
+  proposed Json
+
+  /// Borrador del médico revisor con sus ediciones. Null si no editó contenido.
+  /// Serializado como DrugFichaContent de @medex/types o null.
+  suggestion Json?
+
+  /// Alertas del bot médico: array de strings (ej. ["Posología en inglés detectada"]).
+  reviewer_flags Json @default("[]")
+
+  /// Veredicto del médico revisor: "approved" | "changes" | "rejected".
+  /// Null si aún no revisó.
+  reviewer_action String?
+
+  /// Nota libre del revisor para el admin (contexto de su veredicto).
+  reviewer_note String?
+
+  /// Timestamp en que el revisor guardó su veredicto.
+  reviewer_at DateTime?
+
+  /// UUID del médico revisor (FK blanda — sin REFERENCES para no bloquear borrados futuros).
+  reviewer_id String?
+
+  /// Estado de la revisión (espejo de Drug.review_status para consultas del panel).
+  status DrugReviewStatus @default(pending)
+
+  /// Timestamp de la decisión del admin (publish o reject).
+  decided_at DateTime?
+
+  /// UUID del admin que tomó la decisión final (FK blanda).
+  decided_by String?
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([status])
+  @@map("drug_reviews")
+}
+
+/// Registro anti-abuso de emails que ya consumieron su trial gratuito.
+///
+/// SEGURIDAD — POR QUÉ esta tabla es distinta de `users.trial_used`:
+///   Un usuario puede borrar su cuenta en el futuro (Fase 2: soft-delete). Si el
+///   email_normalized solo viviera en `users`, borrar la cuenta permitiría volver
+///   a crear una cuenta con el mismo email y obtener un segundo trial. Al mantener
+///   `trial_redemptions` separada y NUNCA borrar sus filas, el derecho al trial
+///   queda ligado al email para SIEMPRE, independientemente del ciclo de vida de
+///   la cuenta.
+///
+/// RLS habilitado SIN política anon: solo la API (rol owner) puede insertar.
+/// NUNCA se borran filas de esta tabla.
+model TrialRedemption {
+  id               String   @id @default(uuid())
+  /// Email normalizado (lowercase + trim). UNIQUE = 1 trial por email para siempre.
+  email_normalized String   @unique
+  redeemed_at      DateTime @default(now())
+
+  @@map("trial_redemptions")
+}
+
+/// Registro inmutable de eventos de webhook Culqi ya procesados.
+///
+/// Garantiza la idempotencia del webhook: si el mismo culqi_event_id llega
+/// dos veces, el segundo INSERT falla con UNIQUE constraint y la API responde
+/// 200 sin ejecutar lógica de negocio duplicada.
+///
+/// SEGURIDAD — por qué no se usa HMAC para verificar el webhook Culqi:
+///   Culqi v2 no expone una firma HMAC verificable en el payload (a diferencia
+///   de Stripe). La validación se hace con un secreto en la URL
+///   (POST /api/billing/webhook/:secret) + re-fetch a la API Culqi para
+///   confirmar el estado real del objeto antes de promover el plan.
+///   Esto previene ataques donde un tercero envía un payload falsificado.
+model BillingEvent {
+  id             String   @id @default(uuid())
+  /// ID del evento Culqi. UNIQUE para garantizar idempotencia del webhook.
+  culqi_event_id String   @unique
+  event_type     String
+  processed_at   DateTime @default(now())
+  /// Payload completo del webhook (para auditoría y debugging).
+  payload        Json
+
+  @@map("billing_events")
+}
+
+/// Reclamo o queja registrado en el Libro de Reclamaciones Virtual de MEDEX.
+///
+/// CORRELATIVO: el campo `codigo` se genera con la secuencia
+/// `complaint_correlativo_seq` de Postgres (nextval atómico), que garantiza
+/// unicidad incluso con requests concurrentes. Formato: MEDEX-AAAA-NNNNNN.
+///
+/// SEGURIDAD:
+///   - RLS habilitado SIN política anon: las escrituras llegan SIEMPRE a través
+///     de la API (Prisma con rol owner). El formulario público pasa por la API,
+///     no por la anon key de PostgREST.
+///   - Los datos personales del reclamante (full_name, email, etc.) NO se
+///     exponen en el GET público (/api/complaints/:codigo); ese endpoint solo
+///     devuelve codigo, created_at y status (ComplaintReceipt).
+model Complaint {
+  id     String @id @default(uuid())
+  /// Correlativo único (formato MEDEX-AAAA-NNNNNN). Generado con nextval de secuencia Postgres.
+  codigo String @unique
+
+  created_at DateTime @default(now())
+
+  // ── Datos del consumidor ──────────────────────────────────────────────────
+  full_name       String
+  document_type   ConsumerDocumentType
+  document_number String
+  address         String
+  phone           String
+  email           String
+
+  // ── Bien/servicio y reclamación ───────────────────────────────────────────
+  service_description  String
+  /// Monto reclamado en céntimos PEN (Int — nunca Float para dinero). Nullable si no aplica.
+  claimed_amount_cents Int?
+
+  type             ComplaintType
+  detail           String
+  consumer_request String
+
+  status ComplaintStatus @default(PENDIENTE)
+
+  @@index([status])
+  @@index([created_at])
+  @@map("complaints")
+}
+
+/// Propuesta de cambios sobre un fármaco, dejada por un médico revisor.
+///
+/// A diferencia de DrugReview (flujo ENG→ESP, una sola sugerencia por fármaco),
+/// DrugProposal soporta MUCHOS revisores: cada revisor propone sus cambios sobre
+/// un fármaco (o uno nuevo) como una "rama"; el super admin la revisa y la
+/// aprueba (aplica el contenido al fármaco) o la rechaza. Roles separados: el
+/// revisor propone, el admin decide.
+///
+/// MODELO: 1 propuesta PENDIENTE por (drug_id, reviewer_id). Las resueltas
+/// (approved/rejected) permanecen como historial de auditoría.
+///
+/// SEGURIDAD:
+///   - reviewer_id viene SIEMPRE del JWT verificado (nunca del body).
+///   - RLS habilitado SIN política anon/authenticated: el acceso directo vía
+///     PostgREST queda denegado; toda escritura/lectura pasa por la API.
+///   - reviewer_id y decided_by son FK blandas (sin REFERENCES) para no bloquear
+///     si el usuario cambia de rol o se desactiva en el futuro.
+model DrugProposal {
+  id String @id @default(uuid())
+
+  /// Tipo de propuesta: editar un fármaco existente o proponer uno nuevo.
+  kind DrugProposalKind @default(edit)
+
+  /// Fármaco objetivo. NULL cuando kind = new_drug (aún no existe la fila).
+  drug_id String?
+  drug    Drug?   @relation(fields: [drug_id], references: [id], onDelete: Cascade)
+
+  /// Nombre genérico propuesto para un fármaco nuevo (new_drug). NULL en edit.
+  proposed_generic_name String?
+
+  /// Contenido propuesto de la ficha (DrugFichaContent serializado).
+  content Json
+
+  /// Comentario del revisor (contexto del cambio). NULL si no dejó nota.
+  reviewer_note String?
+
+  /// Estado en la cola del super admin.
+  status DrugProposalStatus @default(pending)
+
+  /// UUID del médico revisor autor (FK blanda).
+  reviewer_id String
+
+  /// Nombre o email del revisor, cacheado para mostrar en la cola sin join.
+  reviewer_label String?
+
+  /// Nota del admin al resolver (contexto de la decisión). NULL si pendiente.
+  admin_note String?
+
+  /// UUID del super admin que resolvió (FK blanda). NULL si pendiente.
+  decided_by String?
+
+  /// Timestamp de la decisión del admin. NULL si pendiente.
+  decided_at DateTime?
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([status])
+  @@index([drug_id])
+  @@index([reviewer_id])
+  @@map("drug_proposals")
+}
+
+/// Solicitud de prueba / lead de demo de Edubba.
+///
+/// Canal para capturar leads de personas interesadas en acceder a Edubba antes
+/// de que exista un auto-registro público. El equipo los contacta manualmente y
+/// les crea una cuenta. El formulario es PÚBLICO (sin autenticación); el admin
+/// revisa la cola y actualiza el status.
+///
+/// CAMPO status:
+///   Texto libre (no enum de Postgres) para poder añadir estados futuros sin DDL
+///   adicional. Valores válidos: pendiente | contactado | aprobado | rechazado.
+///   Validados en la capa de API (zod), no a nivel SQL.
+///
+/// SEGURIDAD:
+///   - RLS habilitado SIN política anon: deny-by-default vía PostgREST.
+///   - La API aplica rate-limit estricto (5/min) en el POST para mitigar spam.
+///   - No se devuelven datos del lead en la respuesta del POST ({ ok: true }).
+model DemoRequest {
+  id         String   @id @default(uuid())
+  email      String
+  full_name  String
+  profession String?
+  message    String?
+  /// Estado del lead: pendiente | contactado | aprobado | rechazado.
+  status     String   @default("pendiente")
+  created_at DateTime @default(now())
+
+  @@index([status])
+  @@index([created_at])
+  @@map("demo_requests")
+}
+
+/// Feedback o soporte in-app enviado por un usuario autenticado.
+///
+/// Canal unificado para tres tipos de mensajes del usuario:
+///   - bug: reporte de error o comportamiento inesperado en la plataforma.
+///   - sugerencia: propuesta de mejora o nueva funcionalidad.
+///   - rating: valoración numérica (1-5 estrellas) con comentario opcional.
+///
+/// SEGURIDAD:
+///   - user_id es FK blanda (sin REFERENCES) por el mismo motivo que reviewer_id
+///     en DrugProposal: no bloquear borrados/desactivaciones futuras de usuarios.
+///   - email se cachea en la fila para que el admin pueda responder sin join,
+///     incluso si el usuario cambia su email en el futuro.
+///   - RLS habilitado SIN política anon/authenticated: todo acceso directo vía
+///     PostgREST queda denegado. La API (Prisma con service role) bypassa RLS.
+///   - El campo user_agent se guarda para debugging de bugs reportados desde
+///     plataformas/versiones específicas de navegador.
+model Feedback {
+  id String @id @default(uuid())
+
+  /// Tipo de feedback (bug, sugerencia, rating).
+  type FeedbackType
+
+  /// Valoración numérica 1-5. Solo presente cuando type = rating.
+  /// NULL para bug y sugerencia.
+  rating Int?
+
+  /// Texto libre del usuario (máx. 2000 chars, validado en la API).
+  /// Requerido para bug y sugerencia; opcional para rating.
+  message String?
+
+  /// Ruta o módulo de la app desde donde se envió el feedback.
+  /// Ej: "/calculadoras/indice-rox". NULL si no se informó.
+  route String?
+
+  /// UUID del usuario autenticado (auth.uid). FK blanda sin REFERENCES
+  /// para no bloquear borrados de cuentas en el futuro.
+  user_id String
+
+  /// Email del autor cacheado para responder sin join al user.
+  email String?
+
+  /// User-Agent del navegador/cliente, útil para diagnosticar bugs en
+  /// plataformas específicas.
+  user_agent String?
+
+  /// Estado de revisión del feedback.
+  status FeedbackStatus @default(nuevo)
+
+  created_at DateTime @default(now())
+
+  @@index([status])
+  @@index([created_at])
+  @@map("feedback")
+}
+
+// ---------------------------------------------------------------------------
+// EHR-lite — Pacientes (Fase 2, módulo mental_health)
+// ---------------------------------------------------------------------------
+
+/// Registro de paciente perteneciente a un PROFESIONAL clínico (el paciente NO
+/// es un usuario de la app). Datos de categoría especial (salud, Ley N° 29733).
+///
+/// SEGURIDAD:
+///   - Los campos `*_enc` se almacenan CIFRADOS (AES-256-GCM) por la API antes de
+///     persistir (formato iv:ciphertext:tag en base64). NUNCA se indexan ni se
+///     buscan (cifrado no determinista). Solo se descifran al leer la ficha del owner.
+///   - `owner_user_id` (auth.uid del clínico) es el dueño exclusivo: TODA query lo
+///     filtra (secreto profesional). FK blanda (sin REFERENCES) como en feedback.
+///   - `display_alias` es el ÚNICO campo en claro (no-PII, elegido por el clínico):
+///     único mostrable/ordenable en listas.
+///   - Soft-delete con `archived_at` (nunca hard-delete: auditoría/legal).
+///   - RLS habilitado SIN política anon/authenticated (deny-by-default).
+model Patient {
+  id            String  @id @default(uuid())
+  /// auth.uid del clínico dueño. FK blanda. Filtro obligatorio en toda query.
+  owner_user_id String
+
+  /// Alias/código NO-PII para identificar al paciente en listas (en claro).
+  display_alias String
+
+  // ── Campos personales CIFRADOS (AES-256-GCM). NULL = no provisto. ──────────
+  full_name_enc          String?
+  birth_date_enc         String?
+  allergies_enc          String?
+  chronic_conditions_enc String?
+  active_medication_enc  String?
+  notes_enc              String?
+
+  /// Sexo (no cifrado: baja cardinalidad, filtro clínico).
+  sex PatientSex?
+
+  /// Versión del esquema/clave de cifrado activa (habilita rotación futura).
+  enc_version Int @default(1)
+
+  /// Soft-delete: NULL = activo. Nunca se borra físicamente.
+  archived_at DateTime? @db.Timestamptz(6)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  consents      PatientConsent[]
+  logs          PatientAccessLog[]
+  session_notes SessionNote[]
+  measurements  ScaleMeasurement[]
+
+  @@index([owner_user_id])
+  @@index([owner_user_id, archived_at])
+  @@map("patients")
+}
+
+/// Registro INMUTABLE del consentimiento informado (Ley N° 29733). Append-only.
+/// Un paciente no puede crearse sin un consentimiento vigente (misma transacción).
+model PatientConsent {
+  id             String  @id @default(uuid())
+  med_patient_id String
+  patient        Patient @relation(fields: [med_patient_id], references: [id], onDelete: Restrict)
+
+  /// Clínico que recogió el consentimiento (redundante para auditoría sin join).
+  owner_user_id String
+  /// Versión del texto legal mostrado/aceptado (ej. "v1-2026-06").
+  consent_version String
+  /// SHA-256 del texto exacto consentido (prueba de qué aceptó).
+  consent_text_hash String
+  /// Cómo se recogió el consentimiento.
+  method ConsentMethod
+
+  granted_at DateTime  @default(now()) @db.Timestamptz(6)
+  /// NULL = vigente. Se setea vía endpoint de revocación dedicado (no edición libre).
+  revoked_at DateTime? @db.Timestamptz(6)
+
+  @@index([med_patient_id])
+  @@map("patient_consents")
+}
+
+/// Log INMUTABLE de accesos/cambios sobre un paciente (auditoría). Append-only.
+model PatientAccessLog {
+  id             String  @id @default(uuid())
+  med_patient_id String
+  patient        Patient @relation(fields: [med_patient_id], references: [id], onDelete: Restrict)
+
+  /// Quién realizó la acción (auth.uid).
+  actor_user_id String
+  action        PatientAccessAction
+  at            DateTime            @default(now()) @db.Timestamptz(6)
+
+  ip         String?
+  user_agent String?
+  /// Detalle NO sensible (ej. nombres de campos editados — nunca valores).
+  meta Json?
+
+  @@index([med_patient_id, at])
+  @@index([actor_user_id, at])
+  @@map("patient_access_logs")
+}
+
+/// Nota de sesión clínica en formato SOAP (Subjetivo, Objetivo, Análisis, Plan).
+///
+/// SEGURIDAD (mismo modelo que Patient):
+///   - Los 4 campos SOAP `*_enc` se almacenan CIFRADOS (AES-256-GCM) por la API;
+///     se descifran solo al leer la nota del owner. Nunca se indexan ni buscan.
+///   - `owner_user_id` (auth.uid del clínico) = dueño del paciente: TODA query lo
+///     filtra (secreto profesional). FK blanda.
+///   - `diagnosis_code`/`diagnosis_title` (CIE-11) NO se cifran: referencia pública.
+///   - Soft-delete con `archived_at`. RLS deny-by-default.
+model SessionNote {
+  id             String  @id @default(uuid())
+  med_patient_id String
+  patient        Patient @relation(fields: [med_patient_id], references: [id], onDelete: Restrict)
+
+  /// auth.uid del clínico dueño (= dueño del paciente). Filtro obligatorio.
+  owner_user_id String
+
+  /// Fecha de la sesión (solo fecha relevante; se guarda como timestamptz).
+  session_date DateTime        @db.Timestamptz(6)
+  note_type    SessionNoteType
+
+  // ── Campos SOAP CIFRADOS (AES-256-GCM). NULL = sin contenido. ──────────────
+  subjective_enc String?
+  objective_enc  String?
+  assessment_enc String?
+  plan_enc       String?
+
+  /// Código CIE-11 vinculado (ej. "6A70.1"). Referencia pública, sin cifrar.
+  diagnosis_code  String?
+  /// Título del diagnóstico CIE-11, cacheado para mostrar sin re-consultar.
+  diagnosis_title String?
+
+  // ── Evaluación de riesgo suicida ───────────────────────────────────────────
+  // Estructurado (nivel + flags) SIN cifrar: necesario para alertas/filtros y
+  // protegido por RLS + ownership. SOLO risk_notes_enc (detalle) se cifra.
+  /// Nivel de riesgo; NULL = no evaluado en esta nota.
+  risk_level            SuicideRiskLevel?
+  /// Ideación suicida presente.
+  risk_ideation         Boolean?
+  /// Plan suicida estructurado.
+  risk_plan             Boolean?
+  /// Intento(s) de suicidio previo(s).
+  risk_previous_attempt Boolean?
+  /// Detalle del riesgo (factores, protectores, plan de seguridad) CIFRADO.
+  risk_notes_enc        String?
+
+  /// Versión del esquema/clave de cifrado activa al guardar (rotación).
+  enc_version Int @default(1)
+
+  /// Soft-delete: NULL = activa. Nunca se borra físicamente.
+  archived_at DateTime? @db.Timestamptz(6)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([med_patient_id, session_date])
+  @@index([owner_user_id])
+  @@map("session_notes")
+}
+
+/// Medición de una escala clínica de un paciente en el tiempo (seguimiento).
+///
+/// SEGURIDAD / CIFRADO:
+///   - `score`, `scale_id`, `severity`, `measured_at` NO se cifran: datos
+///     estructurados necesarios para ordenar y graficar la evolución. Protegidos
+///     por RLS deny-by-default + ownership del clínico (el nombre del paciente sí
+///     está cifrado en `patients`).
+///   - SOLO `note_enc` (nota libre) se cifra (AES-256-GCM), puede tener PII.
+///   - `owner_user_id` FK blanda; `med_patient_id` → patients ON DELETE RESTRICT.
+///   - Soft-delete con `archived_at`. RLS deny-by-default.
+model ScaleMeasurement {
+  id             String  @id @default(uuid())
+  med_patient_id String
+  patient        Patient @relation(fields: [med_patient_id], references: [id], onDelete: Restrict)
+
+  /// auth.uid del clínico dueño (= dueño del paciente). Filtro obligatorio.
+  owner_user_id String
+
+  /// Id de la escala en el registro de MEDEX (ej. "phq9"). No cifrado.
+  scale_id String
+  /// Nombre legible cacheado (ej. "PHQ-9"). No cifrado.
+  scale_name String?
+
+  /// Puntaje total. No cifrado (necesario para graficar/ordenar).
+  score Int
+  /// Puntaje máximo posible de la escala (contexto de gráfica).
+  max_score Int?
+  /// Banda de severidad textual (ej. "moderada").
+  severity String?
+
+  /// Fecha de la medición.
+  measured_at DateTime @db.Timestamptz(6)
+
+  /// Nota libre opcional CIFRADA (AES-256-GCM, formato vN:iv:ct:tag).
+  note_enc String?
+
+  /// Versión del esquema/clave de cifrado activa al guardar la nota.
+  enc_version Int @default(1)
+
+  /// Soft-delete: NULL = activa. Nunca se borra físicamente.
+  archived_at DateTime? @db.Timestamptz(6)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([med_patient_id, scale_id, measured_at])
+  @@index([owner_user_id])
+  @@map("scale_measurements")
+}
+
+/// Entrada del calendario de vacunación (esquema PAI Perú, NTS 246-MINSA/DGIESP-2026).
+///
+/// CLAVE NATURAL DE UNICIDAD (aplicada en el seed):
+///   (vaccine_key, life_course, age_label, dose_label, COALESCE(target_group, ''))
+///   No se declara @@unique aquí porque target_group es nullable y PostgreSQL
+///   trata NULL != NULL en índices únicos, lo que rompería la idempotencia del seed.
+///   La unicidad se garantiza a nivel de aplicación en el seed (findFirst + upsert).
+///
+/// FK BLANDA a drugs.med_drug_id (sin @relation Prisma):
+///   El campo es opcional porque no todas las vacunas del calendario tienen una
+///   ficha farmacológica en el catálogo. Cuando es NOT NULL, la API resuelve
+///   drug.id en batch para enlazar a la ficha.
+///
+/// SEGURIDAD:
+///   - RLS habilitado SIN política anon (deny-by-default para PostgREST).
+///   - La API solo expone entradas con review_status = published.
+///   - sort_order se calcula en el seed para ordenar sin costo de runtime.
+model VaccineScheduleEntry {
+  id String @id @default(uuid())
+
+  /// FK blanda a drugs.med_drug_id — sin @relation para no acoplar ciclos de vida.
+  /// NULL cuando no hay ficha farmacológica en el catálogo para esta vacuna.
+  med_drug_id String?
+
+  /// Clave temática del biológico (slug, ej. "vacuna-bcg"). Agrupa dosis del mismo biológico.
+  vaccine_key String
+
+  /// Nombre completo de la presentación del biológico para mostrar en la UI.
+  vaccine_label String
+
+  /// Etapa del ciclo de vida donde aplica (prenatal, child, adolescent, …).
+  life_course VaccineLifeCourse
+
+  /// Grupo objetivo específico dentro del life_course (ej. "Gestante"). NULL si aplica a todos.
+  target_group String?
+
+  /// Descripción textual de la edad de aplicación (ej. "2 meses", "11 a 12 años").
+  age_label String
+
+  /// Edad mínima en días (para ordenar y filtrar). NULL para etapas no basadas en días (prenatal).
+  age_min_days Int?
+
+  /// Edad máxima en días. NULL si no tiene límite superior.
+  age_max_days Int?
+
+  /// Tipo de dosis (primaria, refuerzo, única, anual, recuperación).
+  dose_kind VaccineDoseKind
+
+  /// Número de dosis dentro de la serie primaria (1, 2, 3…). NULL para dosis única o anual.
+  dose_number Int?
+
+  /// Etiqueta de la dosis para mostrar (ej. "1ra dosis", "Dosis Única").
+  dose_label String
+
+  /// Intervalo entre dosis de la misma serie (texto libre, ej. "2 meses").
+  interval String?
+
+  /// Vía de administración abreviada (ej. "IM", "ID", "SC", "Oral").
+  route String?
+
+  /// Volumen de la dosis (ej. "0.5 ml").
+  dose_volume String?
+
+  /// Notas clínicas, advertencias o condiciones especiales de aplicación.
+  /// PÚBLICO: se muestra al usuario final ("Observaciones"). NUNCA debe contener
+  /// detalle interno (IDs de catálogo, decisiones de curación, tareas del equipo):
+  /// todo eso va en `internal_notes`.
+  notes String?
+
+  /// Notas INTERNAS de curación/revisión — SOLO para el equipo y el revisor médico.
+  /// NUNCA se expone en la API pública ni se muestra al usuario final. Aquí van las
+  /// decisiones de mapeo (ej. "SR mapea a la ficha SPR"), ausencia de ficha en el
+  /// catálogo, tareas pendientes y notas de verificación contra la fuente.
+  internal_notes String?
+
+  /// Si la dosis es condicional a un criterio clínico o epidemiológico.
+  is_conditional Boolean @default(false)
+
+  /// Referencia de la fuente normativa (NTS, resolución ministerial, etc.).
+  source_ref String
+
+  /// Banderas del proceso de curación/OCR (array de strings). Vacío si revisión limpia.
+  ocr_flags Json @default("[]")
+
+  /// Indica si fue curada desde fuentes externas a la NTS 246 (otras NTS, guías OMS, etc.).
+  is_externally_curated Boolean @default(false)
+
+  /// Estado de publicación. Solo las entradas published se exponen en la API pública.
+  review_status VaccineScheduleStatus @default(pending)
+
+  /// Orden de visualización dentro del life_course (calculado por el seed).
+  sort_order Int @default(0)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([life_course, sort_order])
+  @@index([med_drug_id])
+  @@index([review_status])
+  @@index([vaccine_key])
+  @@map("vaccine_schedule_entries")
+}
+
+/// Ficha COMPLETA de una vacuna según el Manual de Inmunizaciones del MINSA
+/// (NTS 246, apartado 6 — cada vacuna en 6.x / 6.x.1). Módulo "Vacunas", separado
+/// de las fichas farmacológicas de medicamentos: la info de una vacuna (tipo,
+/// composición, presentación, conservación, jeringas, ESAVI, etc.) no encaja en el
+/// modelo de un fármaco. Se enlaza con el Calendario y con la vacuna del catálogo
+/// por `vaccine_key`.
+model VaccineFicha {
+  id String @id @default(uuid())
+
+  /// Slug temático del biológico (ej. "vacuna-bcg"). ÚNICO. Enlaza con el
+  /// Calendario (VaccineScheduleEntry.vaccine_key) y agrupa la vacuna.
+  vaccine_key String @unique
+
+  /// Nombre completo para mostrar (ej. "Vacuna BCG (Bacilo de Calmette-Guérin)").
+  name String
+
+  /// Nombre corto / sigla (ej. "BCG"). Opcional.
+  short_name String?
+
+  /// Referencia al manual (ej. "NTS N° 246-MINSA/DGIESP-2026, ítem 6.1.1").
+  manual_ref String
+
+  /// Id del biológico en el catálogo de fármacos (ej. "MED-VACUNA-BCG"). Opcional.
+  /// Permite mapear una vacuna del buscador/calendario de fármacos a su ficha:
+  /// la página /medicamento/[id] de una vacuna con ficha redirige a /vacunas/[key].
+  med_drug_id String?
+
+  /// Secciones ORDENADAS de la ficha (JSON). Cada sección: { key, label, body, flag? }
+  /// donde body es texto | lista | variantes (columnas tipo Pediátrica/Adulto).
+  /// Modelo FLEXIBLE: agregar/quitar secciones NO requiere migración; solo cambia el JSON.
+  sections Json @default("[]")
+
+  /// Notas INTERNAS de curación/revisión (solo equipo/revisor). Nunca en API pública.
+  internal_notes String?
+
+  /// Estado de publicación (reusa el enum del calendario). Solo published es público.
+  review_status VaccineScheduleStatus @default(pending)
+
+  /// Orden de visualización en el listado de vacunas.
+  sort_order Int @default(0)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([review_status])
+  @@map("vaccine_fichas")
+}

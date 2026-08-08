@@ -1,0 +1,123 @@
+{
+  "vaccine_key": "vacuna-dpt",
+  "name": "Vacuna Difteria-Pertussis-Tétanos (DPT)",
+  "short_name": "DPT",
+  "med_drug_id": "MED-VACUNA-DPT",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, apartado 6",
+  "review_status": "published",
+  "sort_order": 15,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 327-347). La ficha DPT está partida en dos bloques de tabla por un salto de página en el manual: la primera tabla (líneas 328-339) abarca composición continuación, presentación, indicación, esquema, dosis, conservación y la primera parte de vía/sitio; la segunda tabla (líneas 341-347) contiene la segunda parte de vía/sitio, jeringas, efectos, contraindicaciones y uso simultáneo. La composición en sí misma está también partida: la primera mitad (toxoides diftérico y tetánico) aparece en el bloque introductorio de línea 327 (antes del primer marcador de tabla), y la segunda mitad (Bordetella, fosfato de aluminio, preservante) aparece en línea 329 dentro de la tabla. Se han combinado ambas partes. Correcciones OCR aplicadas: 'AntidiftE!rica' → 'Antidiftérica'; 'AntitetAnica' → 'Antitetánica'; 'ditterico/tetBnico' → 'diftérico/tetánico'; 'adserben/fosfate/aluminie/ferma' → 'adsorben/fosfato/aluminio/forma'; 'Tiemersal/oreservante' → 'Tiomersal/preservante'; 'desis/centiene' → 'dosis/contiene'; 's a 25 LF (> a 30 UI)' → '≤ 25 Lf (≥ 30 UI)'; 'Toxoide tetanico > a 5 LF (a a 40 UI)' → 'Toxoide tetánico ≥ 5 Lf (≥ 40 UI)'; 's 16 UO (> a 4 UI)' → '≤ 16 UO (≥ 4 UI)'; 'A l+++ s a 1.25 mg' → 'Al+++ ≤ 1,25 mg'; 'invectable blanca crisacea' → 'inyectable blanca grisácea'; 'Protecci6n/T9tanos' → 'Protección/Tétanos'; '1 er Refuerzo a las 4 arias' → '1er Refuerzo ... los 4 años'; 'rescale/cases/ftem' → 'rescate/casos/ítem'; 'tercio media/mUsculo/del music.' → 'tercio medio/músculo/del muslo'; '1mi' → '1 ml'; 'O días' en contraindicación → '0 días' (capital O era dígito cero). El truncamiento en via/sitio ('del music.') fue completado como 'del muslo' por contexto inequívoco (idéntico al campo en otras vacunas IM pediátricas). La longitud de aguja '25G x 1' en jeringas parece truncada por OCR; se interpreta como '25G × 1\"' (1 pulgada, estándar para IM). UO = Unidades de Opacidad (potencia de célula entera), consistente con Pentavalente. REVISIÓN CLÍNICA (2026-07-06): duda de longitud de aguja RESUELTA y flag de usuario retirado — la ficha dT del mismo manual (OCR línea 363) escribe explícitamente '25G x 1\"' con la pulgada, y las fichas aprobadas hexavalente/influenza usan '25G × 1\"' sin flag; el truncamiento OCR '25G x 1' se confirma como 1 pulgada. Ficha cotejada campo por campo contra OCR 327-346: composición, esquema (refuerzos 18 m y 4 años), vía/sitio y contraindicación (pertussis de célula entera; contraindicada en mayores de 7 años, coherente con vacuna pediátrica) correctos. Sin contaminación cruzada con dT/Tdap.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": { "kind": "text", "text": "Inactivadas." }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "La Vacuna Adsorbida Antidiftérica, Antitetánica y contra la Tos Ferina se prepara combinando el toxoide diftérico purificado, el toxoide tetánico purificado y bacilos muertos de Bordetella pertussis. Los antígenos se adsorben en el fosfato de aluminio en la forma de adyuvante. Se agrega el Tiomersal como preservante."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Toxoide diftérico: ≤ 25 Lf (≥ 30 UI)",
+          "Toxoide tetánico: ≥ 5 Lf (≥ 40 UI)",
+          "Bordetella pertussis (célula entera): ≤ 16 UO (≥ 4 UI)",
+          "Adsorbida en fosfato de aluminio Al+++ ≤ 1,25 mg",
+          "Preservante: Tiomersal 0,005%"
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna multidosis. Frasco de 10 dosis de 5 ml, suspensión inyectable blanca grisácea."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Protección contra la Difteria, Tétanos y Tos ferina."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "Se administra como Refuerzo en dos dosis: 1er Refuerzo a los 18 meses. 2do Refuerzo a los 4 años. Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3."
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": { "kind": "text", "text": "0,5 ml." }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Luego de la apertura del frasco se puede conservar 4 semanas."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intramuscular. Menor de 2 años: tercio medio del músculo vasto externo, en la cara antero lateral externa del muslo. Mayor de 2 años: músculo deltoides, cara lateral externa, tercio superior del brazo."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "text",
+        "text": "Jeringa descartable de 1 ml con aguja auto retráctil 25G × 1\"."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Reacciones locales: Dolor, sensibilidad, enrojecimiento, edema e induración en el lugar de la aplicación.",
+          "Reacciones sistémicas: Alza térmica, malestar general e irritabilidad, llanto prolongado dentro de las 24 horas de la administración, convulsiones, episodios de hipotonía y reacciones anafilácticas."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Anafilaxia a cualquier componente de la vacuna.",
+          "Encefalopatía en los primeros siete días post vacunación.",
+          "Mayores de 7 años 0 días."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede administrar simultáneamente con otras vacunas, ya sean vivos atenuados e inactivados."
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "vaccine_key": "vacuna-neumococo-conjugada",
+  "name": "Vacuna Neumococo (conjugada)",
+  "short_name": "Neumococo",
+  "med_drug_id": "MED-VACUNA-NEUMOCOCO-CONJUGADA",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, ítem 6.1.1.10",
+  "review_status": "published",
+  "sort_order": 6,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 224-243). El encabezado de sección 'VACUNA ANTINEUMOCÓCICA (*)' (línea 223) no incluye número de ítem legible; se infiere 6.1.1.10 por orden secuencial (Rotavirus=6.1.1.9, SPR inferido=6.1.1.11, SR=6.1.1.12 por línea 278). Verificar ítem contra PDF. La nota (*) al pie dice: 'La incorporación progresiva de esta vacuna está supeditada al agotamiento de stocks de vacuna antineumocócica trecevalente.' OCR corregidos: 'lnactivado' → 'Inactivado' (l→I); 'aquda' → 'aguda'; 'aqua' → 'agua'; 'suoerior' → 'superior'; 'orevia' → 'previa'; 'antera' → 'antero'; 'O,125' (letra O) → '0,125' (dígito); '158' → '15B' (8→B en serotipo); '68' → '6B' (8→B en serotipo); 'mi' → 'ml'. El campo ESQUEMA DE VACUNACIÓN presenta dos columnas interleaved en el OCR (líneas 230-235); la reconstrucción se basa en el orden lógico del texto. REVISIÓN CLÍNICA (2026-07-05): composición VERIFICADA contra ficha oficial de Prevnar 20 / PCV20 (Pfizer): serotipos 1,3,4,5,6A,7F,8,9V,10A,11A,12F,14,15B,18C,19A,19F,22F,23F,33F a 2,2 µg c/u + 6B a 4,4 µg, CRM197 51 µg, fosfato de aluminio 125 µg (0,125 mg), polisorbato 80 — coincidencia EXACTA; las correcciones 158→15B y 68→6B quedan confirmadas (flag de composición resuelto). Esquema reconstruido (2, 4 y 12 meses; 12-23m no vacunados: 2 dosis; 2-4 años sin dosis: 1 dosis única) coincide con el esquema peruano de referencia 2+1 (flag de esquema resuelto). Se recomienda cotejo final del ítem numérico y tabla interleaved contra el PDF original en la validación humana. REVISIÓN 2 (2026-07-06): re-verificados los 20 serotipos contra el listado de Prevnar 20 (Pfizer): coincidencia exacta (19 serotipos a 2,2 µg + 6B a 4,4 µg); adyuvante fosfato de aluminio 0,125 mg y CRM197 correctos. Esquema 2+1 (2, 4, 12 meses) y rescates 12-23m/2-4a consistentes con OCR líneas 230-235. Flags de composición y esquema RESUELTOS. Única incertidumbre residual: numeración de ítem (6.1.1.10 inferida) — no afecta contenido clínico. Aprobada para publicación.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": { "kind": "text", "text": "Inactivado conjugada." }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Es una vacuna que previene las infecciones invasivas graves de los serotipos más comunes de Streptococcus pneumoniae."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna PCV 20. Cada dosis de 0,5 ml contiene: Polisacárido de los serotipos 1, 3, 4, 5, 6A, 7F, 8, 9V, 10A, 11A, 12F, 14, 15B, 18C, 19A, 19F, 22F, 23F y 33F: 2,2 µg cada uno. Polisacárido del serotipo neumocócico 6B: 4,4 µg. Proteína diftérica CRM 197: 51 µg. Aluminio como adyuvante en forma de fosfato de aluminio (0,125 mg). Otros ingredientes: polisorbato 80, cloruro de sodio y agua para inyección."
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Monodosis. Frasco de 0,5 ml, suspensión homogénea de color blanco al mezclar con movimientos rotatorios."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Prevención de las enfermedades invasivas provocadas por el neumococo, como: neumonías, meningitis, sepsis; y las no invasivas como otitis media aguda, sinusitis."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "variants",
+        "columns": ["Menores de 5 años", "Mayores de 5 años"],
+        "rows": [
+          {
+            "label": null,
+            "values": [
+              "3 dosis: 1.ª y 2.ª dosis antes del primer año, a los 2 y 4 meses de edad. Intervalo: 2 meses entre la primera y segunda dosis. 3.ª dosis a los 12 meses. Los no vacunados entre 12 y 23 meses recibirán 2 dosis con intervalo mínimo de 4 semanas entre cada dosis. Niños de 2 a 4 años que no han recibido ninguna dosis deben recibir una dosis por única vez. Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3.",
+              "Aplicación de una dosis única. Vacunar a personas con comorbilidad: enfermedades cardiovasculares, respiratorias crónicas, enfermedad renal, diabetes, obesidad, otras enfermedades metabólicas, síndrome de Down, nefropatías, cáncer o inmunodeficiencia en fase controlada, hipertensión arterial, accidentes cerebrovasculares, enfermedades neurodegenerativas (Enf. de Parkinson, ELA, entre otras que reciben controles médicos). Adulto mayor: de 60 años a más. Personal de salud. Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": { "kind": "text", "text": "0,5 ml." }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Frasco abierto: su uso es inmediato."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intramuscular. Menor de 2 años: tercio medio del músculo vasto externo, en la cara anterolateral externa del muslo. Mayor de 2 años: músculo deltoides, cara lateral externa, tercio superior del brazo."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "text",
+        "text": "Jeringa descartable de 1 ml con aguja auto retráctil 25G × 1\"."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Reacciones locales: dolor, eritema, edema y nódulo en el sitio de la inyección.",
+          "Reacciones sistémicas: alza térmica, irritabilidad, somnolencia, pérdida de apetito, vómitos, diarreas, reacción cutánea."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Hipersensibilidad a cualquiera de los componentes de la vacuna, incluido el toxoide de la difteria.",
+          "Reacción anafiláctica a una dosis previa."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede administrar simultáneamente con cualquier otra vacuna vivo atenuado o inactivados."
+      }
+    }
+  ]
+}

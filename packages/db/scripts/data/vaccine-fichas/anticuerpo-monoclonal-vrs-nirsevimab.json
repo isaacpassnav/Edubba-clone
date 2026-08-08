@@ -1,0 +1,133 @@
+{
+  "vaccine_key": "anticuerpo-monoclonal-vrs-nirsevimab",
+  "name": "Anticuerpo Monoclonal contra el VRS (Nirsevimab) — Beyfortus",
+  "short_name": "Nirsevimab",
+  "med_drug_id": null,
+  "manual_ref": "Ficha técnica de Beyfortus (nirsevimab) + esquema del MINSA Perú",
+  "review_status": "published",
+  "sort_order": 21,
+  "internal_notes": "PRODUCTO (composición/presentación/dosis/vía/conservación/contraindicaciones/efectos/uso simultáneo): ficha técnica CIMA-AEMPS de Beyfortus, nregistro 1221689001 (50 mg) — descargada como PDF de https://cima.aemps.es/cima/pdfs/ft/1221689001/FT_1221689001.pdf (el WebFetch en HTML truncaba antes del capítulo 6 'Datos farmacéuticos'; se descargó el PDF con curl --ssl-no-revoke por error de revocación de certificado en Windows/schannel, y se leyó completo con la herramienta Read, que sí soporta extracción de texto de PDF). La presentación de 100 mg (nregistro 1221689004) comparte la misma ficha técnica combinada (Beyfortus 50 mg y 100 mg están en un solo documento). med_drug_id=null intencional (no tiene ficha propia en el catálogo Edubba de medicamentos, ver nota ya existente en vaccination-schedule-child.json: 'no confundir con MED-VACUNA-VRS'). INDICACIÓN y ESQUEMA (Perú): tomados de packages/db/scripts/data/vaccination-schedule-child.json, dos entradas para vaccine_key='anticuerpo-monoclonal-vrs-nirsevimab': (1) recién nacido de madre NO vacunada contra VRS, nacido en periodo estacional abril-septiembre, dosis única desde el nacimiento; (2) dosis de recuperación (catch_up) en lactante de 1 a 6 meses que no la recibió como neonato o de alto riesgo. Dosis por peso (50 mg <5 kg / 100 mg >=5 kg) y vía IM en cara anterolateral del muslo confirmadas en ambas fuentes (ficha técnica y esquema peruano), coincidentes. Incertidumbre: no se confirmó de fuente primaria peruana (NTS 246) si Perú usa el esquema de 'segunda temporada' (200 mg en niños de alto riesgo hasta 24 meses) descrito en la ficha técnica europea; el esquema peruano curado solo contempla recién nacido y catch-up hasta 6 meses, por lo que se omite la sección de segunda temporada salvo mención con flag.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": {
+        "kind": "text",
+        "text": "NO es una vacuna. Es un anticuerpo monoclonal humano recombinante (inmunoglobulina G1 kappa, IgG1κ) — inmunización PASIVA, no activa."
+      }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Nirsevimab es un anticuerpo monoclonal humano de inmunoglobulina G1 kappa (IgG1κ), producido en células de ovario de hámster chino (CHO) mediante tecnología de ADN recombinante, que neutraliza la proteína F en conformación de prefusión del Virus Respiratorio Sincitial (VRS). Al tratarse de un anticuerpo ya formado que se administra directamente (no de un antígeno que estimula al sistema inmune), constituye inmunización pasiva y no una vacuna."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Cada jeringa precargada de 50 mg contiene 50 mg de nirsevimab en 0.5 ml (100 mg/ml).",
+          "Cada jeringa precargada de 100 mg contiene 100 mg de nirsevimab en 1 ml (100 mg/ml).",
+          "Excipiente con efecto conocido: polisorbato 80 (E433) — 0.1 mg en cada dosis de 50 mg (0.5 ml) y 0.2 mg en cada dosis de 100 mg (1 ml).",
+          "Otros excipientes: L-histidina, hidrocloruro de L-histidina, hidrocloruro de L-arginina, sacarosa, agua para preparaciones inyectables."
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Solución inyectable en jeringa precargada, transparente a opalescente, de incolora a amarilla, pH 6.0. Disponible en jeringa precargada de 50 mg/0.5 ml (barra de émbolo morada) y de 100 mg/1 ml (barra de émbolo azul claro). Envases de 1 o 5 jeringas precargadas, sin agujas o con dos agujas separadas de distinto tamaño."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Prevención de la enfermedad de vías respiratorias inferiores producida por el Virus Respiratorio Sincitial (VRS) en el recién nacido/lactante. En el esquema peruano se indica en: (1) recién nacidos de madre NO vacunada contra el VRS, nacidos en periodo estacional (abril–septiembre); y (2) como dosis de recuperación (catch-up) en lactantes de 1 a 6 meses que no recibieron el anticuerpo en la etapa de recién nacido, o en lactantes considerados de alto riesgo."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "variants",
+        "variants": [
+          {
+            "label": "Recién nacido (de madre no vacunada contra VRS, nacido en periodo estacional abril-septiembre)",
+            "body": { "kind": "text", "text": "Dosis única, administrada desde el nacimiento." }
+          },
+          {
+            "label": "Lactante de 1 a 6 meses (dosis de recuperación / catch-up)",
+            "body": { "kind": "text", "text": "Dosis única, cuando no se recibió el anticuerpo en la etapa de recién nacido, o en lactantes considerados de alto riesgo." }
+          }
+        ]
+      },
+      "flag": "Esquema (grupos etarios, condición de madre no vacunada, periodo estacional abril-septiembre, catch-up hasta los 6 meses) tomado del esquema peruano (NTS N° 246-MINSA/DGIESP-2026, vía vaccination-schedule-child.json). La ficha técnica europea de Beyfortus contempla además un esquema de 'segunda temporada de VRS' (dosis única de 200 mg, en 2 inyecciones de 100 mg) para niños de alto riesgo de hasta 24 meses; este esquema de segunda temporada NO figura en el calendario peruano curado y no se incluye aquí como esquema vigente en Perú."
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": {
+        "kind": "text",
+        "text": "50 mg (0.5 ml) por vía intramuscular en lactantes con peso corporal menor a 5 kg; 100 mg (1 ml) por vía intramuscular en lactantes con peso corporal igual o mayor a 5 kg. Dosis única."
+      }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "Conservar en nevera, entre +2 °C y +8 °C. No congelar. No agitar ni exponer al calor directo. Conservar la jeringa precargada en su embalaje exterior para protegerla de la luz. Retirada de la nevera, puede mantenerse a temperatura ambiente (20 °C–25 °C), protegida de la luz, durante un máximo de 48 horas; transcurrido este tiempo, debe desecharse. Periodo de validez: 4 años."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intramuscular, preferiblemente en la cara anterolateral del muslo. El músculo glúteo no debe utilizarse de forma rutinaria como lugar de inyección, por el riesgo de dañar el nervio ciático. En el esquema peruano se administra una dosis única (una sola inyección); solo en el esquema europeo de segunda temporada (200 mg, no vigente en Perú) se aplican dos inyecciones, que en ese caso deben colocarse en puntos diferentes."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Erupción cutánea (poco frecuente) — dentro de los 14 días posteriores a la dosis; la mayoría de los casos de intensidad leve a moderada.",
+          "Reacción en el lugar de la inyección: dolor, induración, edema o inflamación (poco frecuente) — dentro de los 7 días posteriores a la dosis; no fueron reacciones graves.",
+          "Pirexia / fiebre (poco frecuente) — dentro de los 7 días posteriores a la dosis.",
+          "Hipersensibilidad, incluida anafilaxia (frecuencia no conocida, reacciones de informes espontáneos)."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Hipersensibilidad al principio activo (nirsevimab) o a alguno de los excipientes.",
+          "Administrar con precaución en individuos con trombocitopenia o cualquier trastorno de la coagulación (como con cualquier inyección intramuscular).",
+          "En niños inmunocomprometidos con pérdida de proteínas, nirsevimab puede no ofrecer el mismo nivel de protección (aclaramiento elevado del anticuerpo).",
+          "No se ha establecido la seguridad y eficacia en niños de 2 a 18 años (no hay datos)."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Nirsevimab se puede administrar de forma concomitante con las vacunas infantiles habituales del calendario, ya que al ser un anticuerpo monoclonal (inmunización pasiva) no se espera que interfiera en la respuesta inmune activa de las vacunas coadministradas. No debe mezclarse con ninguna vacuna en la misma jeringa o vial; si se coadministra con vacunas inyectables, debe aplicarse con jeringas separadas y en lugares de inyección diferentes."
+      }
+    }
+  ]
+}

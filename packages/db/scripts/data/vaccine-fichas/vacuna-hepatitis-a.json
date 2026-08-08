@@ -1,0 +1,117 @@
+{
+  "vaccine_key": "vacuna-hepatitis-a",
+  "name": "Vacuna contra la Hepatitis A (HvA)",
+  "short_name": "HvA",
+  "med_drug_id": "MED-VACUNA-HEPATITIS-A",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, ítem 6.1.18",
+  "review_status": "published",
+  "sort_order": 13,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 389-407). La ficha abarca dos bloques de tabla: el primero (líneas 389-393) contiene TIPO, DESCRIPCIÓN y la primera parte de COMPOSICIÓN; el segundo (líneas 395-407) continúa con la nota de neomicina en composición y cubre PRESENTACIÓN a USO SIMULTÁNEO. Número de ítem inferido como 6.1.18 (#18 en la lista del esquema); no aparece número explícito en el encabezado OCR (línea 388). Correcciones OCR menores: 'ViAySITIODE' → separado en 'Vía y sitio de'; '25G x 1' sin pulgada de cierre → interpretado como '25G × 1\"' (calibre estándar para IM en deltoides). La presentación incluye tres formatos descritos en el OCR (jeringa prellenada, frasco unitario, blíster de 100 frascos); todos corresponden a dosis de 0.5 ml.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": { "kind": "text", "text": "Virus inactivado y adsorbido." }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna que contiene virus de la hepatitis A inactivado (cepa HM175) adsorbido en hidróxido de aluminio."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Cada dosis de 0.5 ml contiene: Virus de la Hepatitis A inactivado (cepa HM175): 720 Unidades de ELISA.",
+          "Hidróxido de aluminio hidratado (Al+++): 0.25 mg (adsorbente).",
+          "El sulfato de neomicina está presente como residuo del proceso de fabricación."
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna monodosis de 0.5 ml. Disponible en: 1 jeringa prellenada de vidrio + 1 aguja descartable 25G × 5/8\"; 1 frasco de vidrio por dosis; o blíster de 100 frascos de vidrio por dosis. En reposo muestra sedimento ligeramente blanquecino con líquido claro incoloro; debe agitarse bien antes de su uso para obtener una suspensión blanca ligeramente opaca."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Prevención de la infección por el virus de la Hepatitis A. Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "Una sola dosis a los 15 meses de edad."
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": { "kind": "text", "text": "0.5 ml." }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Frasco abierto: uso inmediato."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intramuscular. Menor de 2 años: tercio medio del músculo vasto externo, en la cara antero lateral externa del muslo. Mayor de 2 años: músculo deltoides, cara lateral externa, tercio superior del brazo."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "text",
+        "text": "Jeringa descartable de 1 ml con aguja auto-retráctil 25G × 1\"."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "text",
+        "text": "Las reacciones son leves e incluyen dolor local y, con menor frecuencia, induración en el sitio de la inyección, pérdida de apetito, somnolencia, cefalea o fiebre."
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Hipersensibilidad a los excipientes de la vacuna o a la neomicina.",
+          "Posponer la vacunación en caso de enfermedad febril aguda grave."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede administrar simultáneamente con otras vacunas, ya sean vivos atenuados e inactivados."
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "vaccine_key": "vacuna-vph",
+  "name": "Vacuna contra el Virus del Papiloma Humano (VPH)",
+  "short_name": "VPH",
+  "med_drug_id": "MED-VACUNA-VPH",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, ítem 6.1.19",
+  "review_status": "published",
+  "sort_order": 14,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 408-422). La ficha abarca tres bloques de tabla: el primero (líneas 408-411) contiene TIPO y DESCRIPCIÓN truncada por salto de página; el segundo (líneas 413-422) continúa DESCRIPCIÓN y cubre COMPOSICIÓN a USO SIMULTÁNEO. Número de ítem inferido como 6.1.19 (#19 en la lista del esquema); no aparece número explícito en el encabezado OCR (línea 412). DESCRIPCIÓN RECONSTRUIDA: el texto OCR de líneas 410 y 414 estaba fuertemente corrompido ('aenotioos oncoaénicos del virus del oacilama' → 'genotipos oncogénicos del virus del papiloma'); se reconstruyó la frase completa a partir de los dos fragmentos. COMPOSICIÓN: los superíndices footnote (¹·²) quedaron embebidos en los números de tipo (e.g., 'tipo 61·2' → tipo 6 con footnotes 1,2); se eliminaron los artefactos de footnote; los tipos VPH son 6, 11, 16, 18, 31, 33, 45, 52 y 58 (nonavalente = Gardasil 9). ESQUEMA/DOSIS/CONSERVACIÓN/VÍA FUSIONADOS EN UN SOLO CAMPO OCR (línea 418): el OCR unió cuatro campos en una sola celda; se extrajeron y distribuyeron en las secciones correspondientes. ESQUEMA ESPECIAL CASOS VIH/INMUNOSUPRIMIDOS: el esquema de 3 dosis (0, 2 meses, 6 meses) para pacientes VIH, TBC e inmunosuprimidos se menciona en la sección de condiciones especiales (líneas 643, 653, 683, 695), no en la ficha principal. Se referencia en la sección esquema_vacunacion. Nota de incorporación progresiva (línea 423): la vacuna nonavalente (VPH-9V) reemplaza progresivamente a la tetravalente (VPH-4V) conforme se agote el stock. REVISIÓN CLÍNICA (2026-07-06): (a) POLISORBATO: el OCR de composición (línea 415) lee 'polisorbato, 80 µg borato de sodio'; el '80' corresponde al NOMBRE del excipiente (polisorbato 80) y el 'µg' es un artefacto sin valor numérico asociado. La extracción previa había fabricado una cantidad '(80 µg)' que además contradice el producto real (Gardasil 9 lleva 50 µg de polisorbato 80). Se eliminó la cantidad inventada; queda 'polisorbato 80' sin cifra, fiel a la fuente. (b) ESQUEMA 3 DOSIS INMUNOSUPRIMIDOS: verificado contra OCR línea 643 ('1ra dosis al contacto, 2da dosis a los 2 meses de la 1era dosis, 3era dosis a los 6 meses de la 2da dosis') y líneas 653/657 — el cuerpo de la ficha refleja FIELMENTE el manual (3ra dosis a los 6 meses DE LA 2da dosis). La paráfrasis '(0, 2, 6 meses)' de esta nota es aproximada; el texto vinculante es el del manual reproducido en la sección esquema. (c) SEROTIPOS nonavalentes 6, 11, 16, 18, 31, 33, 45, 52, 58 y cargas (30/40/60/40/20/20/20/20/20 µg) verificados contra Gardasil 9: coinciden exactamente. Vía IM confirmada. Ficha APROBADA sin flag de usuario.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": { "kind": "text", "text": "Inactivada (recombinante)." }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna recombinante que ofrece protección contra la infección por los principales genotipos oncogénicos del virus del papiloma humano, asociados con el desarrollo del cáncer de cuello uterino y las verrugas genitales."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Vacuna nonavalente. Cada dosis de 0.5 ml contiene partículas similares a virus (VLP) de proteína L1 recombinante:",
+          "Tipo 6: 30 µg | Tipo 11: 40 µg | Tipo 16: 60 µg | Tipo 18: 40 µg | Tipo 31: 20 µg | Tipo 33: 20 µg | Tipo 45: 20 µg | Tipo 52: 20 µg | Tipo 58: 20 µg.",
+          "Adyuvante: hidroxifosfato sulfato de aluminio amorfo (AAHS): 0.5 mg de Al.",
+          "Otros componentes: cloruro de sodio, L-histidina, polisorbato 80, borato de sodio y agua para inyección.",
+          "Sustrato de producción: levadura (Saccharomyces cerevisiae)."
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Frasco monodosis de 0.5 ml, líquido blanco nublado."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Prevención del cáncer cervical causado por VPH tipos 16 y 18.",
+          "Prevención de la neoplasia intraepitelial cervical (NIC) grado I y II.",
+          "Prevención de verrugas genitales causadas por VPH tipos 6 y 11.",
+          "Protección adicional contra los tipos 16, 18, 31, 33, 45, 52 y 58 de VPH de alto riesgo, que causan la mayoría de lesiones precancerosas y cánceres de cuello uterino, vagina, vulva, ano, cabeza y cuello (incluyendo cáncer de orofaringe)."
+        ]
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "Niños y niñas de 9 a 18 años: dosis única. Casos especiales (VIH, tuberculosis, inmunosupresión): 3 dosis — 1ra dosis al contacto, 2da dosis a los 2 meses de la 1ra dosis, 3ra dosis a los 6 meses de la 2da dosis. Ver: casos especiales en ítem 6.3. Nota: la vacuna nonavalente (VPH-9V) se incorpora progresivamente conforme se agote el stock de la tetravalente (VPH-4V)."
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": { "kind": "text", "text": "0.5 ml." }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Frasco abierto: uso inmediato."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intramuscular. En la parte superior de la cara lateral externa del brazo (región deltoides)."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "text",
+        "text": "Jeringa descartable de 1 ml con aguja auto-retráctil 25G × 1\"."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Locales: enrojecimiento, adormecimiento de la zona de inyección.",
+          "Sistémicos: alza térmica, sensación de fatiga.",
+          "Rara vez: síncope por ansiedad del adolescente (mantener en observación 15 minutos post-vacunación)."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "text",
+        "text": "Reacción alérgica grave (anafilaxia) a una dosis previa de la vacuna o a cualquiera de sus componentes."
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede administrar simultáneamente con otras vacunas, ya sean vivas atenuadas o inactivadas."
+      }
+    }
+  ]
+}

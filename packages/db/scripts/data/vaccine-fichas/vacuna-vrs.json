@@ -1,0 +1,134 @@
+{
+  "vaccine_key": "vacuna-vrs",
+  "name": "Vacuna contra el VRS (materna, recombinante) — Abrysvo",
+  "short_name": "VRS materna",
+  "med_drug_id": "MED-VACUNA-VRS",
+  "manual_ref": "Ficha técnica de Abrysvo (Pfizer) + esquema del MINSA Perú",
+  "review_status": "published",
+  "sort_order": 20,
+  "internal_notes": "PRODUCTO (composición/presentación/dosis/vía/conservación/contraindicaciones/efectos/uso simultáneo): ficha técnica CIMA-AEMPS de Abrysvo (nregistro 1231752001), obtenida vía WebFetch de https://cima.aemps.es/cima/dochtml/ft/1231752001/FT_1231752001.html (secciones 2, 3, 4.1-4.6, 4.8, 6.1, 6.3-6.5). El PDF FDA https://www.fda.gov/media/168889/download devolvió 404 y el EPAR de EMA (https://www.ema.europa.eu/en/documents/product-information/abrysvo-epar-product-information_en.pdf) no fue legible por WebFetch (binario); se usó la ficha técnica española de CIMA como equivalente EMA (mismo dossier EU, Pfizer S.L.), que sí es texto HTML legible. INDICACIÓN y ESQUEMA (Perú): tomados literalmente de packages/db/scripts/data/vaccination-schedule-special.json, entrada vaccine_key='vacuna-vrs' (gestante 32-36 semanas, periodo estacional abril-septiembre, dosis única 0.5 ml IM, región deltoidea, intervalo de 4 semanas respecto de la Tdap). Incertidumbres: no se confirmó de fuente primaria peruana (NTS 246) el texto exacto del ítem del manual, solo el JSON ya curado por el equipo; no se pudo verificar la disponibilidad en Perú de la presentación en jeringa precargada vs. vial+diluyente (CIMA lista ambas). Reacciones adversas reportadas son de los ensayos clínicos de la ficha CIMA (gestantes y adultos ≥18 años por separado), no específicas de Perú.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna recombinante de subunidad proteica (bivalente, no viva), a base del antígeno F estabilizado en prefusión del VRS (RSVpreF) de los subgrupos A y B."
+      }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Abrysvo es una vacuna contra el Virus Respiratorio Sincitial (VRS) compuesta por el antígeno F estabilizado en conformación de prefusión (RSVpreF) de los subgrupos A y B del virus, producida por tecnología recombinante. Se administra a la gestante (inmunización materna) para que, mediante el paso transplacentario de anticuerpos, se proteja al lactante frente a la enfermedad de vías respiratorias inferiores por VRS desde el nacimiento hasta los 6 meses de edad."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Antígeno F estabilizado en prefusión del subgrupo A del VRS (RSVpreF A): 60 microgramos por dosis de 0.5 ml reconstituida.",
+          "Antígeno F estabilizado en prefusión del subgrupo B del VRS (RSVpreF B): 60 microgramos por dosis de 0.5 ml reconstituida.",
+          "Excipientes del polvo: trometamol, hidrocloruro de trometamol, sacarosa, manitol (E421), polisorbato 80 (E433), cloruro de sodio, ácido clorhídrico.",
+          "Disolvente: agua para preparaciones inyectables (el envase multidosis añade 2-fenoxietanol)."
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Polvo y disolvente para solución inyectable. El polvo es blanco; el disolvente es un líquido transparente e incoloro.",
+          "Jeringa precargada: envase con 1, 5 o 10 vial(es) de polvo con 1, 5 o 10 jeringas precargadas de disolvente respectivamente.",
+          "Viales unidosis: 5 o 10 viales de polvo con 5 o 10 viales de disolvente.",
+          "Viales multidosis: 10 viales multidosis de polvo con 10 viales multidosis de disolvente (3 dosis por vial)."
+        ]
+      },
+      "flag": "Puede que en Perú solo esté disponible una de estas presentaciones (no confirmado; DIGEMID/MINSA definen la presentación distribuida en el país)."
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Inmunización activa de la gestante para proteger, por transferencia transplacentaria de anticuerpos, al lactante desde el nacimiento hasta los 6 meses de edad frente a la enfermedad de vías respiratorias inferiores por el Virus Respiratorio Sincitial (VRS). En el esquema peruano se aplica a la gestante en cada embarazo, en periodo estacional (abril–septiembre)."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "Gestante: dosis única entre las 32 y 36 semanas de embarazo, en cada gestación, durante el periodo estacional (abril–septiembre). Colocar con un intervalo mínimo de 4 semanas respecto de la vacuna Tdap."
+      },
+      "flag": "Esquema (edad gestacional, estacionalidad e intervalo con Tdap) tomado del esquema de vacunación peruano (NTS N° 246-MINSA/DGIESP-2026, vía vaccination-schedule-special.json), no de la ficha técnica de Abrysvo. La ficha técnica europea autoriza la administración entre las 24 y 36 semanas de gestación; el Perú acota el rango a 32-36 semanas."
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": {
+        "kind": "text",
+        "text": "Dosis única de 0.5 ml de la vacuna reconstituida, por vía intramuscular."
+      }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "Conservar en nevera, entre +2 °C y +8 °C. Tras la reconstitución, usar dentro de las 4 horas si se conserva entre 15 °C y 30 °C."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intramuscular, en la región deltoidea."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "variants",
+        "variants": [
+          {
+            "label": "Mujeres embarazadas",
+            "body": { "kind": "list", "items": ["Dolor en el lugar de vacunación (41%).", "Cefalea (31%).", "Mialgia (27%)."] }
+          },
+          {
+            "label": "Adultos de 18 años y mayores",
+            "body": { "kind": "list", "items": ["Fatiga (23%).", "Cefalea (20%).", "Dolor en el lugar de inyección (19%).", "Mialgia (16%)."] }
+          }
+        ]
+      },
+      "flag": "La ficha técnica reporta también, con menor frecuencia, síndrome de Guillain-Barré (muy raro) y reacciones de hipersensibilidad incluidas erupción y urticaria (raras); ver sección de contraindicaciones/advertencias."
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Hipersensibilidad a los principios activos o a alguno de los excipientes.",
+          "Administrar con precaución en personas con trombocitopenia o cualquier trastorno de la coagulación."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede administrar de forma concomitante con la vacuna de influenza. Respecto de la vacuna Tdap, la ficha técnica recomienda un intervalo mínimo de dos semanas; el esquema peruano establece un intervalo de 4 semanas respecto de la Tdap (dato que prevalece en el país)."
+      },
+      "flag": "La ficha técnica CIMA indica un intervalo mínimo de 2 semanas respecto de la Tdap; el esquema peruano (vaccination-schedule-special.json) especifica 4 semanas de intervalo. Se refleja el dato peruano como el aplicable en el país."
+    }
+  ]
+}

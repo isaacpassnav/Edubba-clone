@@ -1,0 +1,125 @@
+{
+  "vaccine_key": "vacuna-sr-spr",
+  "name": "Vacuna SR (Sarampión-Rubéola) / SPR",
+  "short_name": "SR/SPR",
+  "med_drug_id": "MED-VACUNA-SPR-MMR",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026 — SR/SPR",
+  "review_status": "published",
+  "sort_order": 24,
+  "internal_notes": "Ficha BREVE de la presentación SR (2 antígenos: sarampión + rubéola), que remite a la ficha completa de la SPR (vacuna-spr-mmr.json, 3 antígenos: sarampión + parotiditis + rubéola) para los datos comunes de tipo de vacuna, conservación, vía, jeringas, efectos y contraindicaciones. Según la data curada del calendario peruano (vaccination-schedule-child.json, vaccination-schedule-adult.json y vaccination-schedule-special.json, vaccine_key 'vacuna-sr-spr'): la SR no tiene ficha propia de producto en el catálogo Edubba y se enlaza intencionalmente a la ficha SPR (med_drug_id MED-VACUNA-SPR-MMR); se usa SR o SPR según disponibilidad del país. Indicación/esquema: dosis única de recuperación (catch-up) en niñas y niños de 5 a 11 años y adolescentes de 12 a 17 años sin dosis o con esquema incompleto en zonas de brote; dosis única de recuperación en adultos de 30 a 59 años en las mismas condiciones; y dosis única según riesgo epidemiológico en personal de salud. Todas las entradas del calendario indican vía subcutánea, 0.5 ml. El componente Hib no aplica aquí; se aclara explícitamente que la SR carece del componente antiparotídico presente en la SPR.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": { "kind": "text", "text": "Virus vivos atenuados (liofilizada)." }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "La vacuna SR (sarampión-rubéola) es una vacuna de virus vivos atenuados con DOS antígenos: sarampión y rubéola. A diferencia de la vacuna SPR (sarampión, parotiditis y rubéola, de TRES antígenos), la SR NO incluye el componente antiparotídico. En el Perú se usa la vacuna SR o SPR según disponibilidad, principalmente en campañas de vacunación y en la recuperación de esquemas en zonas de brote. Para la ficha completa del componente triple (SPR), ver la ficha de la vacuna SPR."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "≥ 1000 DICC₅₀ del virus de sarampión (cepa atenuada).",
+          "≥ 1000 DICC₅₀ del virus de la rubéola (cepa atenuada).",
+          "No contiene componente antiparotídico (a diferencia de la SPR)."
+        ]
+      },
+      "flag": "Cifras de potencia (DICC₅₀) tomadas por analogía de los componentes sarampión y rubéola de la ficha SPR (vacuna-spr-mmr.json), dado que la SR no tiene ficha técnica propia en el catálogo Edubba. Verifique el inserto del producto SR específico administrado."
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Niñas y niños de 5 a 11 años, sin dosis o con esquema incompleto, en zonas de brote.",
+          "Adolescentes de 12 a 17 años, sin dosis o con esquema incompleto, en zonas de brote.",
+          "Adultos de 30 a 59 años, sin dosis o con esquema incompleto, en zonas de brote.",
+          "Personal de salud, una dosis según el riesgo epidemiológico definido en el país."
+        ]
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "Dosis única de recuperación (catch-up) en niñas, niños, adolescentes y adultos (30 a 59 años) sin dosis previa o con esquema incompleto, en zonas de brote. En personal de salud, dosis única según el riesgo epidemiológico definido en el país. Se utiliza la vacuna SR o SPR según disponibilidad del establecimiento."
+      },
+      "flag": "Esquema curado de vaccination-schedule-child.json, vaccination-schedule-adult.json y vaccination-schedule-special.json (vaccine_key 'vacuna-sr-spr'); no reemplaza el esquema regular de 2 dosis con SPR (12 y 18 meses) del calendario de la niña y el niño."
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": { "kind": "text", "text": "0.5 ml." }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Multidosis: una vez reconstituida, el tiempo de uso es 6 horas. Monodosis: frasco abierto, uso inmediato."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Subcutánea. En la parte superior de la cara lateral externa del brazo (tercio medio del músculo deltoides)."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Para administrar: jeringa descartable de 1 ml con aguja auto-retráctil 25G × 5/8\".",
+          "Para reconstituir: jeringa descartable de 5 ml con aguja 21G × 1½\"."
+        ]
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Usualmente entre los 7 y 12 días. Por el componente sarampión: alza térmica, exantema, tos, coriza, manchas de Koplik, púrpura trombocitopénica, conjuntivitis.",
+          "Por el componente antirrubeólico: fiebre, exantema; linfoadenopatías y artralgias en menos del 0.5 % de los casos."
+        ]
+      },
+      "flag": "Efectos post-vacunales tomados de la ficha SPR, excluyendo los específicos del componente antiparotídico (ausente en la SR)."
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Reacción alérgica severa (anafilaxia) a una dosis previa de la vacuna.",
+          "Reacción a los componentes de la vacuna: huevo, gelatina o neomicina.",
+          "Paciente con inmunodeficiencia grave.",
+          "Gestantes."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede administrar simultáneamente con cualquier otra vacuna, ya sean vivos atenuados e inactivados."
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "vaccine_key": "vacuna-spr-mmr",
+  "name": "Vacuna Sarampión, Paperas, Rubéola (SPR)",
+  "short_name": "SPR",
+  "med_drug_id": "MED-VACUNA-SPR-MMR",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, ítem 6.1.11",
+  "review_status": "published",
+  "sort_order": 10,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 245-265). La ficha abarca dos bloques de tabla: el primero (líneas 245-248) contiene TIPO y DESCRIPCIÓN; el segundo (líneas 250-265) contiene COMPOSICIÓN a USO SIMULTÁNEO. El encabezado de sección (línea 249) no muestra número de ítem explícito; se infiere 6.1.11 por posición ordinal (#11 en la lista del esquema) y porque la SR inmediatamente siguiente se identifica como '6.1..112.' (= 6.1.12) en línea 278. Correcciones OCR aplicadas: 'natócenos esnecíficos' → 'patógenos específicos' (línea 247); 'oarotiditis' → 'parotiditis' (línea 251); símbolos ';?:' y '.?:' → '≥' en composición (línea 251); 'DICCso' → 'DICC₅₀' (subíndice 50, notación estándar DICC50 = Dosis Infectante en Cultivo Celular 50 %). Uso simultáneo extraído de tabla separada (líneas 263-265).",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": { "kind": "text", "text": "Virus vivos atenuados (liofilizada)." }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Preparada con cepas vivas atenuadas del virus del sarampión Edmonston-Zagreb, el virus de la parotiditis Leningrad-Zagreb (L-Z) cultivado en embrión de pollo, y el virus de la rubéola Wistar RA 27/3, cultivados en células diploides humanas. Los virus del sarampión y la rubéola se propagan en células diploides humanas (HDC) y el virus de la parotiditis se cultiva en fibroblastos de pollo de huevos SPF (huevos libres de patógenos específicos)."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "≥ 1000 DICC₅₀ del virus de sarampión.",
+          "≥ 1000 DICC₅₀ del virus de la rubéola.",
+          "≥ 5000 DICC₅₀ del virus de la parotiditis."
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna monodosis: frasco liofilizado con diluyente de 0.5 ml. Vacuna multidosis: frasco liofilizado con diluyente de 2.5 ml. Según presentación del laboratorio productor."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Prevención del sarampión, rubéola y parotiditis (paperas)."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "Dos dosis: 12 meses y 18 meses de edad. En situaciones de brote y de manera excepcional se utilizarán las vacunas disponibles SR o SPR en todas las edades. Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3."
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": { "kind": "text", "text": "0.5 ml." }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Multidosis: una vez reconstituida, el tiempo de uso es 6 horas. Monodosis: frasco abierto, uso inmediato."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Subcutánea. En la parte superior de la cara lateral externa del brazo (tercio medio del músculo deltoides)."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Para administrar: jeringa descartable de 1 ml con aguja auto-retráctil 25G × 5/8\".",
+          "Para reconstituir: jeringa descartable de 5 ml con aguja 21G × 1½\"."
+        ]
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Usualmente entre los 7 y 12 días. Por el componente sarampión: alza térmica, exantema, tos, coriza, manchas de Koplik, púrpura trombocitopénica, conjuntivitis.",
+          "Por el componente antirrubeólico: fiebre, exantema; linfoadenopatías y artralgias en menos del 0.5 % de los casos.",
+          "Por el componente antiparotídico: en muy raras ocasiones (menos del 0.1 %) fiebre e hipertrofia parotídea, entre el día 7 y 21 post-vacunación."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Reacción alérgica severa (anafilaxia) a una dosis previa de la vacuna.",
+          "Reacción a los componentes de la vacuna: huevo, gelatina o neomicina.",
+          "Paciente con inmunodeficiencia grave.",
+          "Gestantes."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede administrar simultáneamente con cualquier otra vacuna, ya sean vivos atenuados e inactivados."
+      }
+    }
+  ]
+}

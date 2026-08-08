@@ -1,0 +1,124 @@
+{
+  "vaccine_key": "vacuna-bcg",
+  "name": "Vacuna BCG (Bacilo de Calmette-Guérin)",
+  "short_name": "BCG",
+  "med_drug_id": "MED-VACUNA-BCG",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, ítem 6.1.1",
+  "review_status": "published",
+  "sort_order": 1,
+  "internal_notes": "Extraído del OCR del manual (minsa-ocr-tablas.txt, líneas 44-65). La composición trae dos líneas de UFC tal como aparece en el manual; la segunda ('2×10⁵v8×10⁵') se interpretó como rango 2×10⁵–8×10⁵. Cepa 'Moscow 361' truncada en el OCR. Verificar cifras contra el PDF antes de dar por definitiva.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": { "kind": "text", "text": "Vivo atenuado (liofilizada)." }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "La vacuna BCG es una vacuna viva liofilizada derivada de la cepa atenuada de Mycobacterium bovis (Bacilo de Calmette y Guérin, cepa Moscow 361), usada en la prevención de la tuberculosis."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Cada dosis de 0.1 ml reconstituida contiene: 1 × 10⁵ del bacilo de Calmette-Guérin y 33 × 10⁵ U.F.C.",
+          "Cada dosis de 0.1 ml reconstituida contiene: 2 × 10⁵ – 8 × 10⁵ UFC."
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Frasco con polvo liofilizado de 10 o 20 dosis y diluyente de 1 ml (10 dosis de 0.1 ml o 20 dosis de 0.05 ml). Requiere reconstitución con cloruro de sodio al 0.9%."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Prevención de las formas clínicas graves de la tuberculosis infantil, meningitis tuberculosa y diseminada."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "Recién nacidos con peso igual o mayor de 1500 g. Ver dosis de rescate en el Anexo 2 y casos especiales en el ítem 6.3."
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": {
+        "kind": "text",
+        "text": "0.05 ml de la vacuna reconstituida para niños menores de un año, incluidos los recién nacidos; 0.1 ml de la vacuna reconstituida para niños mayores de un año de edad y adultos."
+      }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Una vez reconstituida, el tiempo de uso es de 6 horas."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intradérmica. Región del músculo deltoides del brazo derecho, a 2 cm del acromion o vértice del hombro."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Para administrar: jeringa descartable de 1 ml con aguja auto-retráctil 27G × ½\".",
+          "Para reconstituir: jeringa descartable de 5 ml con aguja 21G × 1½\"."
+        ]
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "text",
+        "text": "Días después de la vacunación puede desarrollarse una pápula en el sitio de la inyección, que disminuye gradualmente y es reemplazada por una reacción local que puede ulcerarse semanas más tarde. Esta reacción local no requiere tratamiento."
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Recién nacidos con un peso inferior a 1500 g.",
+          "Enfermedades infecciosas (especialmente sarampión y varicela): esperar 1 mes de transcurridas estas infecciones para su aplicación.",
+          "Reacciones dermatológicas que impidan la administración de la vacuna en el área de aplicación.",
+          "Hipogammaglobulinemia, inmunodeficiencia congénita, sarcoidosis, leucemia, neoplasia generalizada, infección por VIH o cualquier otro trastorno en que la respuesta inmune natural se altere, así como pacientes en terapia inmunosupresora, corticoides o radioterapia."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede aplicar simultáneamente con cualquier otra vacuna, ya sean estas vivas atenuadas o inactivadas."
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "vaccine_key": "vacuna-antirrabica",
+  "name": "Vacuna Antirrábica Humana (células Vero)",
+  "short_name": "Antirrábica",
+  "med_drug_id": "MED-VACUNA-ANTIRRABICA",
+  "manual_ref": "Ficha técnica VERORAB (registro DIGEMID, Perú) + NTS N° 131-MINSA/2017 (esquema en el Perú)",
+  "review_status": "published",
+  "sort_order": 19,
+  "internal_notes": "Fuente: ficha técnica de VERORAB del registro peruano (DIGEMID, FT_PB_BE00151; consultada vía PLM Perú, 2026-07-06) para tipo/composición/presentación/conservación/vía/contraindicaciones/efectos; y NTS N° 131-MINSA/2017 + RM 1176-2023 para el esquema post-exposición aplicable en el Perú. NO está en el manual NTS 246 (por eso se curó de su norma propia). ATENCIÓN: la clasificación de PLM listaba 'Vacuna Viva', pero la vacuna antirrábica es INACTIVADA (la propia descripción de la cepa dice 'inactivado' y es un hecho universal para la vacuna antirrábica de células Vero); se fijó 'inactivada'. El esquema post-exposición (PEP) en el Perú (número de dosis) debe seguir la NTS 131 y la RM 1176-2023; se dejó flag por la variación 4 vs 5 dosis. Verificar contra la norma vigente antes de dar por definitivo.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": {
+        "kind": "text",
+        "text": "Inactivada. Virus de la rabia (cepa Wistar Rabies PM/WI38 1503-3M) cultivado en células Vero e inactivado."
+      }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna antirrábica de virus inactivado producida en células Vero, para la prevención de la rabia en niños y adultos, antes y después de la exposición."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Cada dosis de 0,5 ml reconstituida contiene: virus de la rabia inactivado, cepa Wistar Rabies PM/WI38 1503-3M, potencia ≥ 2,5 UI.",
+          "Residuos de la producción: polimixina B, estreptomicina y neomicina.",
+          "Excipientes: maltosa, albúmina humana, medio basal de Eagle, L-fenilalanina, cloruro de sodio y agua para inyectables."
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Polvo liofilizado con disolvente para suspensión inyectable (0,5 ml). Se presenta como vial + jeringa prellenada, o vial + ampolla de disolvente. Requiere reconstitución."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Prevención de la rabia en niños y adultos, antes de la exposición (pre-exposición) y después de la exposición (post-exposición)."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Pre-exposición: 3 dosis de 0,5 ml los días 0, 7 y 28 (la dosis del día 28 puede adelantarse al día 21).",
+          "Post-exposición (PEP) — pautas de referencia del producto: esquema de Essen (5 dosis: días 0, 3, 7, 14 y 28) o esquema de Zagreb (4 dosis: dos dosis el día 0, una el día 7 y una el día 21). Acompañar con inmunoglobulina antirrábica cuando esté indicado."
+        ]
+      },
+      "flag": "El esquema post-exposición (PEP) aplicable en el Perú lo definen la NTS N° 131-MINSA/2017 y la RM 1176-2023; confirme la pauta vigente (número de dosis y días) según la norma del MINSA antes de aplicarla."
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": { "kind": "text", "text": "0,5 ml por dosis." }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. No congelar. Proteger de la luz. Una vez reconstituida, utilizar de inmediato."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intramuscular: región anterolateral del muslo hasta los 12 meses de edad y en el deltoides a partir de esa edad. No administrar en la región glútea ni por vía intravascular."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Locales: dolor, eritema, induración, hematoma, edema y prurito en el sitio de inyección.",
+          "Generales: fiebre, escalofríos, malestar, síndrome pseudogripal, cefalea, vértigo, somnolencia.",
+          "Gastrointestinales: dolor abdominal, náuseas, vómitos, diarrea.",
+          "Musculoesqueléticos: mialgia, artralgia.",
+          "Adenopatías (linfadenopatías).",
+          "Reacciones alérgicas: urticaria, edema, angioedema y, raramente, anafilaxia."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Pre-exposición: hipersensibilidad al principio activo o a alguno de sus componentes; posponer si hay fiebre o enfermedad aguda.",
+          "Post-exposición: no existe contraindicación, dada la gravedad de la rabia."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "No debe mezclarse con otros medicamentos ni con otras vacunas en la misma jeringa. La inmunoglobulina antirrábica, cuando esté indicada, se administra en un sitio anatómico distinto (nunca en la misma jeringa)."
+      }
+    }
+  ]
+}

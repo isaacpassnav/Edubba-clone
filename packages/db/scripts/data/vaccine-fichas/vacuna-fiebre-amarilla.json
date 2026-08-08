@@ -1,0 +1,126 @@
+{
+  "vaccine_key": "vacuna-fiebre-amarilla",
+  "name": "Vacuna Antiamarílica (AMA)",
+  "short_name": "AMA",
+  "med_drug_id": "MED-VACUNA-FIEBRE-AMARILLA",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, ítem 6.1.14",
+  "review_status": "published",
+  "sort_order": 12,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 304-326). La ficha abarca cuatro bloques de tabla separados por saltos de página: tabla 1 (líneas 304-308) con TIPO y la primera parte de COMPOSICIÓN; tabla 2 (líneas 310-321) completa COMPOSICIÓN a CONTRAINDICACIONES parciales; tabla 3 (líneas 323-326) continúa CONTRAINDICACIONES y USO SIMULTÁNEO. Número de ítem inferido como 6.1.14 (#14 en la lista del esquema); no aparece número explícito en el encabezado OCR (línea 303). Correcciones OCR aplicadas: 'protelnas' → 'proteínas'; 'lnmunosupresi6naantecedentesde' → 'Inmunosupresión; antecedentes de'; 'Time' → 'timo'; 'par' → 'por'; 'period□' → 'período'; 'prescripci6n' → 'prescripción'; '6mesesdelactancia' → '6 meses de lactancia'; 'fosfato mono potásico' → 'fosfato monopotásico'. RESUELTO POR EL REVISOR CLÍNICO (2026-07-06): (a) POTENCIA 'DL50': verificado contra el inserto de Stamaril (EMA/MIMS/FDA SPL) que la potencia de la vacuna antiamarílica 17D-204 SÍ se expresa legítimamente en DL50 ('not less than 1000 LD50 units'); NO es un error de OCR ni una unidad inusual para esta vacuna. La 'O' del OCR = 'o' (la potencia también puede expresarse en UFP). Se conserva '≥ 1000 DL50 o UFP' fiel al manual. (b) EXCIPIENTES: confirmado que el OCR 'clorhidrato de L-histidina-alanina' fusiona DOS excipientes separados del inserto de Stamaril: 'L-Histidine hydrochloride' (clorhidrato de L-histidina) y 'L-Alanine' (L-alanina); corregido a 'clorhidrato de L-histidina, L-alanina'. Como ambas dudas quedaron resueltas con fuente fiable, se ELIMINÓ el flag de usuario de la sección composición. NOTA MENOR (no aplicada, no crítica): el manual/OCR lista 'fosfato de magnesio' pero el inserto de Stamaril indica 'sulfato de magnesio'; se conserva el texto del manual por regla de no contradecirlo (excipiente no crítico).",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": { "kind": "text", "text": "Virus vivo atenuado (liofilizada)." }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Virus de la fiebre amarilla de la cepa 17D-204, producidos en embriones de pollos libres de patógenos específicos."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Virus vivo atenuado (cepa 17D-204): ≥ 1000 DL50 o UFP por dosis de 0.5 ml.",
+          "Otros componentes: lactosa, sorbitol, clorhidrato de L-histidina, L-alanina, cloruro de sodio, cloruro de potasio, fosfato disódico, fosfato monopotásico, cloruro de calcio y fosfato de magnesio.",
+          "Disolvente: solución inyectable de cloruro de sodio al 0.9%."
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna multidosis. Frasco con polvo liofilizado para 10 dosis y diluyente de 5 ml. Después de la reconstitución, la suspensión es de color beige a beige-rosado, más o menos opalescente."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Confiere protección contra la infección por el virus causante de la fiebre amarilla."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "15 meses de edad: 1 dosis única. La duración de la protección de una dosis es de por vida; no es necesario revacunar. En caso de viaje a zona endémica o a un país que exija esta vacuna, debe administrarse 10 días antes del viaje, hasta antes de los 60 años. Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3."
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": { "kind": "text", "text": "0.5 ml." }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Una vez reconstituida, el tiempo de uso es 6 horas."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Subcutánea. En la parte superior de la cara lateral externa del brazo (tercio medio del músculo deltoides)."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Para administrar: jeringa descartable de 1 ml con aguja auto-retráctil 25G × 5/8\".",
+          "Para reconstituir: jeringa descartable de 5 ml con aguja 21G × 1½\"."
+        ]
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Locales: dolor, eritema, edema e induración en el sitio de aplicación.",
+          "Sistémicos: cefalea, mialgias.",
+          "Reacciones adversas severas (extremadamente raras): reacción de hipersensibilidad (anafilaxia), enfermedad neurotrópica (encefalitis) y enfermedad viscerotrópica. La incidencia de estos efectos es más alta en mayores de 60 años; por ello no se recomienda su vacunación en ese grupo etario."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Mayores de 60 años.",
+          "Hipersensibilidad al huevo, proteínas de pollo o cualquiera de los componentes de la vacuna.",
+          "Inmunosupresión; antecedentes de afecciones del timo o extirpación del mismo por alguna disfunción.",
+          "Gestantes o madres en período de lactancia (primeros 6 meses de lactancia), salvo prescripción médica."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede administrar simultáneamente con cualquier otra vacuna, ya sean vivos atenuados e inactivados."
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "vaccine_key": "vacuna-dt-adulto",
+  "name": "Vacuna dT adulto (Difteria-Tétanos)",
+  "short_name": "dT",
+  "med_drug_id": "MED-VACUNA-DT-ADULTO",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, apartado 6",
+  "review_status": "published",
+  "sort_order": 16,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 348-367). La ficha está partida en dos bloques de tabla por un salto de página: primera tabla (líneas 349-356) con tipo, descripción, composición, presentación, indicación y primera parte del esquema; segunda tabla (líneas 358-367) con continuación del esquema, dosis, conservación, vía/sitio, jeringas, efectos, contraindicaciones y uso simultáneo. Correcciones OCR aplicadas: '1O dosis de 5 mi' → '10 dosis de 5 ml'; '{ver esquema de gestante)' → '(ver esquema de gestante)'; '1O años' → '10 años'; 'esquem≡ completo' → 'esquema completo'; '+ 2ºC a +BºC' → '+2 °C a +8 °C'; 'conseivar' → 'conservar'; 'reaión deltoides' → 'región deltoides'; '1mi' → '1 ml'; 'aeneral' → 'general'; ',ONTRAINDICACION' (coma inicial) → 'CONTRAINDICACIÓN'; 'orevia' → 'previa'. INCERTIDUMBRE EN COMPOSICIÓN: el OCR renderiza los signos de desigualdad como '::;' y ':,;' (para ≤) y 'o::' (para ≥). Para el toxoide diftérico el resultado es '≤ 5 Lf (≥ 2 UI)' — coherente con la formulación dT adulto de dosis reducida de difteria (componente 'd' minúscula). Para el toxoide tetánico el OCR también muestra '≤ 5 Lf (≥ 40 UI)'; sin embargo, el DT pediátrico usa '≥ 5 Lf (≥ 40 UI)' y la formulación estándar para tétanos también indica una cantidad mínima (≥), no máxima. La lectura como '≤ 5 Lf' para el tetánico podría ser un artefacto del OCR que invirtió el signo. Se transcribe tal como aparece en el OCR pero se marca con flag para verificación en el PDF original. La 'Adsorbida en fosfato de aluminio Al ++-+ s Al1.25 mg' se interpreta como 'Al+++ ≤ 1,25 mg' (el 'Al' antes de '1.25' es residuo del símbolo 'Al+++' partido por el OCR). DIFERENCIA CLAVE RESPECTO A DPT/Tdap: esta vacuna NO contiene componente pertussis. REVISIÓN CLÍNICA (2026-07-06): inversión del signo del toxoide TETÁNICO RESUELTA y flag de usuario retirado. Se corrigió de '≤ 5 Lf' a '≥ 5 Lf (≥ 40 UI)' con doble evidencia: (a) el mismo manual, en la ficha DPT (OCR línea 327), especifica el componente tetánico idéntico como '≥ 5 Lf (≥ 40 UI)'; (b) las potencias de toxoide son especificaciones mínimas (≥), nunca máximas (≤), por lo que un tétanos '≤ 5 Lf' es biológicamente incoherente. El toxoide diftérico se mantiene en '≤ 5 Lf (≥ 2 UI)': el ≥ 2 UI confirma la difteria de dosis reducida ('d' minúscula), correcto para formulación de adulto. Cotejo campo por campo OCR 348-366 correcto: ≥ 7 años, primovacunación 3 dosis + refuerzo decenal, SIN pertussis, sin contraindicación de edad superior (coherente con vacuna de adulto). Jeringas: OCR línea 363 muestra '25G x 1\"' con la pulgada, confirmado.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": { "kind": "text", "text": "Inactivadas." }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "La vacuna adsorbida antidiftérica y antitetánica para adultos y adolescentes (Td) se prepara combinando el toxoide diftérico purificado y el toxoide tetánico purificado. Los antígenos se adsorben en el fosfato de aluminio en la forma de adyuvante. Se agrega el tiomersal como preservante."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Toxoide diftérico: ≤ 5 Lf (≥ 2 UI)",
+          "Toxoide tetánico: ≥ 5 Lf (≥ 40 UI)",
+          "Adsorbida en fosfato de aluminio Al+++ ≤ 1,25 mg",
+          "Preservante: Tiomersal 0,005%"
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Frasco de 10 dosis de 5 ml. Suspensión blanca grisácea. Vacuna multidosis."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Prevención de la difteria y tétanos."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "Toda persona ≥ 7 años de edad en adelante. Si no recibió o completó su esquema primario de vacunación (verificar carnet digital y/o físico), administrar un esquema de 3 dosis: 1ra dosis al primer contacto con el Servicio de Salud; 2da dosis a los 2 meses de la primera dosis; 3ra dosis a los 6 meses de la primera dosis. Gestante (ver esquema de gestante). Cada 10 años se reforzará la inmunidad con una dosis de dT en personas que recibieron esquema completo. Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3."
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": { "kind": "text", "text": "0,5 ml." }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Luego de la apertura del frasco se puede conservar 4 semanas."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intramuscular. En la parte superior de la cara lateral externa del brazo (región deltoides)."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "text",
+        "text": "Jeringa descartable de 1 ml con aguja auto retráctil 25G × 1\"."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Reacciones locales: Dolor, eritema, nódulo en el sitio de la aplicación.",
+          "Reacciones sistémicas: Malestar general."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Hipersensibilidad a cualquier componente de la vacuna en dosis previa.",
+          "Reacciones neurológicas o reacciones alérgicas sistémicas posteriores a una dosis previa de dT."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede administrar simultáneamente con otras vacunas, ya sean vivos atenuados e inactivados."
+      }
+    }
+  ]
+}

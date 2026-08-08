@@ -1,0 +1,124 @@
+{
+  "vaccine_key": "vacuna-varicela",
+  "name": "Vacuna contra la Varicela",
+  "short_name": "Varicela",
+  "med_drug_id": "MED-VACUNA-VARICELA",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, ítem 6.1.13",
+  "review_status": "published",
+  "sort_order": 11,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 284-302). La ficha abarca dos bloques de tabla: el primero (líneas 284-291) con TIPO, DESCRIPCIÓN, COMPOSICIÓN, PRESENTACIÓN, INDICACIÓN y la primera parte del ESQUEMA; el segundo (líneas 293-302) continúa el ESQUEMA (línea 294) y cubre DOSIS a USO SIMULTÁNEO. Número de ítem inferido como 6.1.13 por posición ordinal (#13 en la lista del esquema); no aparece número explícito en el encabezado OCR de línea 292. La nota '(*) 2da dosis de Varicela se incorporará progresivamente' (línea 303) se incorporó al esquema de vacunación. Correcciones OCR menores: 'dioloides' → 'diploides' (línea 286).",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": { "kind": "text", "text": "Virus vivo atenuado (liofilizada)." }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Preparación liofilizada de la cepa viva atenuada de la varicela (cepa OKA) producida en cultivos de células diploides humanas."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "text",
+        "text": "Cada dosis de la vacuna reconstituida de 0.5 ml contiene no menos de 1350 UFP. Puede contener una cantidad traza de neomicina."
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "1 frasco ampolla con dosis única de 0.5 ml de vacuna liofilizada, acompañado de un frasco de diluyente para reconstitución. Vacuna monodosis."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": { "kind": "text", "text": "Prevención de la varicela." }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "list",
+        "items": [
+          "12 meses de edad: 1ra dosis.",
+          "24 meses de edad: 2da dosis (*). (*) 2da dosis de varicela se incorporará progresivamente.",
+          "Vacunación post-exposición y control de brote: se aplicará la vacuna a todos los susceptibles inmunocompetentes desde los 9 meses en adelante, dentro de las primeras 72 horas de producido el contacto con el caso. Aplica también para brotes en poblaciones cautivas (albergues, cunas, jardín, guarderías, instituciones educativas, entre otros).",
+          "Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3."
+        ]
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": { "kind": "text", "text": "0.5 ml." }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Frasco abierto: uso inmediato."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Subcutánea. En la parte superior de la cara lateral externa del brazo (tercio medio del músculo deltoides)."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Para administrar: jeringa descartable de 1 ml con aguja auto-retráctil 25G × 5/8\".",
+          "Para reconstituir: jeringa descartable de 5 ml con aguja 21G × 1½\"."
+        ]
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Locales: dolor en la zona de aplicación, enrojecimiento, edema.",
+          "Sistémicos (a partir del 5° día hasta 30 días post-vacunación): irritabilidad, alza térmica mayor a 38 °C, reacción cutánea, somnolencia, pérdida de apetito."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Antecedentes de hipersensibilidad a cualquier componente de la vacuna.",
+          "Individuos que reciben tratamiento inmunosupresor (incluidas dosis altas de corticosteroides).",
+          "Inmunodeficiencia.",
+          "Tuberculosis activa no tratada.",
+          "Cualquier enfermedad que curse con fiebre mayor a 38.5 °C."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede administrar simultáneamente con cualquier otra vacuna, ya sean vivos atenuados e inactivados."
+      }
+    }
+  ]
+}

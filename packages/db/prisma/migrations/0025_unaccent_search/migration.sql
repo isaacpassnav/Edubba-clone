@@ -1,0 +1,51 @@
+-- MEDEX — Migración 0025: Extensión unaccent para búsqueda insensible a acentos.
+--
+-- PROBLEMA:
+--   El buscador de fármacos era sensible a tildes. Buscar "antirrabica"
+--   (sin tilde, forma habitual de escritura rápida) no encontraba
+--   "Vacuna antirrábica" (con tilde). El mismo problema afecta a cualquier
+--   término con acento: "antibiotic" vs "antibiótico", "cardíaco" vs "cardiaco",
+--   "hepatico" vs "hepático", etc.
+--
+-- SOLUCIÓN:
+--   La extensión `unaccent` de Postgres normaliza texto a su forma sin diacríticos
+--   (tildes, diéresis, cedillas). Envolviendo AMBOS lados de cada comparación
+--   ILIKE con unaccent(...) la búsqueda se vuelve completamente insensible a
+--   acentos — sin importar si el usuario escribe con o sin tilde.
+--
+--   Ejemplo tras aplicar esta migración + el cambio en drugs.service.ts:
+--     SELECT generic_name FROM drugs
+--     WHERE unaccent(generic_name) ILIKE unaccent('%antirrabica%');
+--     -- Devuelve: "Vacuna antirrábica" ✓
+--     -- (Antes: 0 filas ✗)
+--
+-- NOTA SOBRE ÍNDICES (por qué NO se crea un índice funcional con unaccent):
+--   La función `unaccent()` tiene volatilidad STABLE (no IMMUTABLE) por defecto,
+--   porque su comportamiento depende del diccionario de texto activo en la sesión.
+--   Postgres NO permite crear índices de expresión sobre funciones no-IMMUTABLE.
+--   Para indexar se necesita un wrapper IMMUTABLE:
+--
+--     CREATE OR REPLACE FUNCTION unaccent_immutable(text)
+--     RETURNS text AS $$ SELECT unaccent('unaccent', $1); $$
+--     LANGUAGE sql IMMUTABLE STRICT;
+--
+--   Sin embargo, a ~1120 fármacos el sequential scan con unaccent() en el WHERE
+--   responde en <5ms — muy por debajo del SLA de 200ms. Esta decisión se revisa
+--   cuando el catálogo supere los 10.000 registros (punto de quiebre estimado
+--   para que un índice funcional IMMUTABLE valga el coste de mantenimiento).
+--
+-- IDEMPOTENCIA:
+--   `CREATE EXTENSION IF NOT EXISTS` no falla si la extensión ya existe.
+--   Supabase incluye unaccent en la lista de extensiones aprobadas (disponible
+--   en todas las versiones de Postgres >= 9.1 compatibles con Supabase).
+--
+-- PARA APLICAR (ejecutar con el dueño del schema o service_role; NO ejecutar
+-- en local separado — local y prod comparten la misma Supabase):
+--
+--   cd packages/db
+--   NODE_OPTIONS=--use-system-ca \
+--     npx prisma db execute \
+--     --file prisma/migrations/0025_unaccent_search/migration.sql \
+--     --url "$DATABASE_URL"
+
+CREATE EXTENSION IF NOT EXISTS unaccent;

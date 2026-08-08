@@ -1,0 +1,137 @@
+{
+  "vaccine_key": "vacuna-covid19",
+  "name": "Vacuna contra la COVID-19",
+  "short_name": "COVID-19",
+  "med_drug_id": "MED-VACUNA-COVID19",
+  "manual_ref": "NTS N° 208-MINSA/DGIESP-2023 (COVID-19) — esquema del Perú",
+  "review_status": "published",
+  "sort_order": 22,
+  "internal_notes": "Ficha GENERAL (no de un solo producto): en el Perú se han administrado vacunas de distinto tipo (ARNm: Pfizer-BioNTech, Moderna; virus inactivado en células Vero: Sinopharm; vector viral no replicativo: AstraZeneca, Janssen/CanSino). Composición, presentación, conservación y jeringas dependen del producto y NO se detallan aquí; se marcan con flag. Indicación y esquema de vacunación tomados de vaccination-schedule-external.json (vaccine_key 'vacuna-covid19'), curado de la NTS N° 208-MINSA/DGIESP-2023 (RM N° 863-2023/MINSA, modificada por RM N° 033-2024/MINSA y RM N° 560-2024/MINSA); esta NTS no forma parte del manual NTS 246 (por eso se cita aparte). Grupos y esquemas reflejados: niñas/niños 6 meses-4 años, población general 5-59 años, adulto mayor ≥60 años (grupo prioritario, esquema reforzado), gestantes (≥12 semanas), personal de salud, y pacientes de riesgo especial (inmunosuprimidos, oncológicos, trasplante de médula ósea) con esquemas ampliados. No se pudo confirmar cifras de composición por antígeno/dosis por producto — se remite al inserto de cada vacuna administrada. El componente/variante vigente se actualiza periódicamente según circulación viral; no se reproduce aquí una cifra que pueda quedar desactualizada.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": {
+        "kind": "list",
+        "items": [
+          "ARNm (por ejemplo, Pfizer-BioNTech, Moderna).",
+          "Virus inactivado, cultivado en células Vero (por ejemplo, Sinopharm).",
+          "Vector viral no replicativo (por ejemplo, AstraZeneca, Janssen/CanSino)."
+        ]
+      }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna(s) para la prevención de la enfermedad por SARS-CoV-2 (COVID-19). En el Perú se han empleado distintos productos y plataformas tecnológicas (ARNm, virus inactivado y vector viral) a lo largo de la campaña de vacunación nacional, según disponibilidad y recomendación del MINSA."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "text",
+        "text": "Varía según el producto/fabricante administrado (por ejemplo, ARNm codificante de la proteína Spike en vacunas de ARNm; virus SARS-CoV-2 inactivado en vacunas de células Vero; vector adenoviral no replicativo con el gen de la Spike en vacunas de vector viral)."
+      },
+      "flag": "Referencia general: la composición, presentación, conservación, volumen de dosis y algunas contraindicaciones específicas por plataforma (por ejemplo, antecedente de miocarditis/pericarditis con vacunas de ARNm, o síndrome de trombosis con trombocitopenia con vacunas de vector viral) dependen del producto administrado; consulte el inserto del producto disponible. El esquema, la indicación, la vía y los efectos post-vacunales descritos corresponden al esquema del Perú (NTS N° 208-MINSA/DGIESP-2023 y modificatorias)."
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Varía según el producto/fabricante (frascos multidosis o monodosis; algunos requieren dilución previa)."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Niñas y niños de 6 meses a 4 años.",
+          "Población general de 5 a 59 años.",
+          "Adulto mayor de 60 años a más (grupo prioritario).",
+          "Gestante, a partir de las 12 semanas de gestación.",
+          "Personal de salud (grupo prioritario).",
+          "Paciente inmunosuprimido/inmunocomprometido, paciente oncológico y paciente con trasplante de médula ósea (esquemas reforzados)."
+        ]
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Niñas y niños de 6 meses a 4 años: sin dosis previas, 2 dosis con intervalo de 28 días; con dosis previas, 1 dosis a ≥3 meses de la última.",
+          "Población general de 5 a 59 años: 1 dosis; con dosis previas, 1 dosis a ≥3 meses de la última.",
+          "Adulto mayor de 60 años a más: sin dosis previas, 2 dosis con intervalo de 28 días; con dosis previas, 1ra a los 3 meses y 2da a los 4 meses de la última dosis.",
+          "Gestante (≥12 semanas): 1 dosis.",
+          "Personal de salud: 1 dosis; con dosis previas, 1 dosis a ≥3 meses de la última.",
+          "Paciente inmunosuprimido/inmunocomprometido: sin dosis previas, 2 dosis con intervalo de 28 días; con dosis previas, 1ra a los 3 meses y 2da a los 2 meses siguientes.",
+          "Paciente oncológico: sin dosis previas, 3 dosis con intervalos de 28 días; con dosis previas, 2 dosis (pauta de inmunosuprimido).",
+          "Paciente con trasplante de médula ósea: iniciar a los 3 meses post trasplante, 3 dosis con intervalos de 28 días."
+        ]
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": {
+        "kind": "text",
+        "text": "Según producto autorizado (en niños, presentación pediátrica cuando corresponda)."
+      }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "Varía según el producto/fabricante administrado (algunas plataformas de ARNm requieren cadena de ultrafrío; otras plataformas se conservan de +2 °C a +8 °C)."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intramuscular. Menor de 2 años: tercio medio del músculo vasto externo, cara anterolateral externa del muslo. Mayor de 2 años y adultos: músculo deltoides, cara lateral externa del brazo."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Locales: dolor, enrojecimiento e induración en el sitio de aplicación.",
+          "Sistémicos: fiebre, fatiga, cefalea, mialgia, artralgia, escalofríos, malestar general.",
+          "Menos frecuentes: náuseas, adenopatía regional.",
+          "Reacciones alérgicas, incluida anafilaxia (rara)."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Reacción alérgica severa (anafilaxia) a una dosis previa de la vacuna o a alguno de sus componentes.",
+          "Enfermedad febril aguda moderada o grave: posponer la vacunación hasta la resolución del cuadro."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Puede coadministrarse con otras vacunas del calendario según indicación del profesional de salud, salvo restricción específica señalada en el inserto del producto administrado."
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "vaccine_key": "vacuna-polio-ipv",
+  "name": "Vacuna Antipolio inactivada inyectable (IPV)",
+  "short_name": "IPV",
+  "med_drug_id": "MED-VACUNA-POLIO-IPV",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, ítem 6.1.1.7",
+  "review_status": "published",
+  "sort_order": 7,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 174-192). La ficha abarca dos bloques de tabla: el primero (líneas 174-184) cubre tipo, descripción, composición, presentación, indicación, esquema, dosis, conservación y la vía para menor de 2 años; el segundo bloque (líneas 186-192) continúa con la vía para mayor de 2 años, jeringas, efectos, contraindicación y uso simultáneo. Nota al pie del documento (*): 'Esta vacuna debe usarse hasta el agotamiento de stocks en el nivel nacional, regional y local.' La vacuna debe consultarse respecto al esquema conjunto con hexavalente (línea 180 especifica 'aquellos que reciban pentavalente'). OCR corregidos: 'lnactivado' → 'Inactivado' (l→I, línea 175); 'noliovirus' → 'poliovirus' (n→p, línea 176); 'inactlvado' / 'lnActivado' → 'inactivado' (línea 177); '2-fenoxietanol2,5' → '2-fenoxietanol 2,5' (espacio faltante); 'Formaldehido12,5' → 'Formaldehido 12,5' (espacio faltante); 'antera' → 'antero' (línea 183); '+BºC' → '+8 °C'; 'ooliomielitis' → 'poliomielitis'; 'esneciales' → 'especiales'; encabezado '6.11..7.' → '6.1.1.7'; 'mi' → 'ml'. El campo 'ie' al inicio de la vía mayor de 2 años (línea 187) es un artefacto de viñeta OCR, suprimido. REVISIÓN 2 (2026-07-06): composición (tipo 1 Mahoney 40 UD, tipo 2 MEF-1 8 UD, tipo 3 Saukett 32 UD, 2-fenoxietanol 2,5 mg, formaldehído 12,5 mcg) verificada contra OCR línea 177 y consistente con IPV estándar (IPOL/Imovax). Esquema fiel al manual (2-4-6 m + refuerzo 18 m para quienes reciben pentavalente). El flag de esquema se MANTIENE (condicionalidad pentavalente vs. hexavalente) reformulado en lenguaje accionable para el usuario; es una duda menor de aplicación, no un error de dato, por lo que se conserva 'published' con flag ámbar. Aprobada con flag.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": {
+        "kind": "text",
+        "text": "Inactivado."
+      }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Suspensión inyectable compuesta por poliovirus inactivados."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Una dosis de 0,5 ml contiene:",
+          "Virus inactivado de la poliomielitis tipo 1 (Mahoney*): 40 unidades de antígeno D.",
+          "Virus inactivado de la poliomielitis tipo 2 (MEF-1*): 8 unidades de antígeno D.",
+          "Virus inactivado de la poliomielitis tipo 3 (Saukett*): 32 unidades de antígeno D.",
+          "2-fenoxietanol: 2,5 mg.",
+          "Formaldehído: 12,5 mcg.",
+          "* Cultivado en células Vero."
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Monodosis. Jeringa precargada de 0,5 ml (1 dosis)."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Prevención de la poliomielitis."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "En aquellos que reciban vacuna pentavalente: la vacunación contempla 3 dosis a los 2, 4 y 6 meses de edad. Se aplica un refuerzo a los 18 meses (*). Podrá administrarse una dosis adicional de IPV como parte de una intervención de respuesta rápida ante riesgo epidemiológico. Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3."
+      },
+      "flag": "La vacuna hexavalente ya incluye el componente IPV; en los niños que reciben hexavalente, el número de dosis de IPV por separado puede variar. Confirme el esquema según la vacuna combinada que reciba el niño."
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": {
+        "kind": "text",
+        "text": "0,5 ml."
+      }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Frasco abierto: su uso es inmediato."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intramuscular. Menor de 2 años: tercio medio del músculo vasto externo, en la cara anterolateral externa del muslo. Mayor de 2 años: músculo deltoides, cara lateral externa, tercio superior del brazo."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "text",
+        "text": "Jeringa precargada."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "text",
+        "text": "Reacciones locales: dolor en el sitio de la aplicación de la vacuna."
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "text",
+        "text": "Reacción alérgica a dosis previas de la vacuna o a uno de sus componentes."
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede aplicar simultáneamente con cualquier otra vacuna, ya sean estas vivos atenuados o inactivados."
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "vaccine_key": "vacuna-hib",
+  "name": "Vacuna contra Haemophilus influenzae tipo b (Hib)",
+  "short_name": "Hib",
+  "med_drug_id": null,
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026 (casos especiales) — componente Hib",
+  "review_status": "published",
+  "sort_order": 23,
+  "internal_notes": "En el esquema REGULAR peruano el Hib se administra combinado dentro de la vacuna pentavalente (DPT-HvB-Hib) o hexavalente (DPT-HvB-Hib-IPV) — ver vacuna-pentavalente.json y vacuna-hexavalente.json. Esta ficha monovalente corresponde a los CASOS ESPECIALES del calendario peruano (vaccination-schedule-special.json, vaccine_key 'vacuna-hib'): adulto con VIH/SIDA, paciente esplenectomizado y paciente oncohematológico/oncológico, cada uno con dosis única (0.5 ml, IM) según sus notas específicas. med_drug_id es null porque no existe ficha propia de producto monovalente en el catálogo (así lo indica también la data curada del calendario, con ocr_flags 'No existe ficha propia para Hib monovalente en el catálogo Edubba'). Composición basada en el componente Hib de penta/hexa (PRP de Hib conjugado con toxoide tetánico, 10 mcg) — se marca flag porque el producto monovalente específico disponible en el Perú no se pudo confirmar contra una ficha técnica propia. Fuente del esquema especial: vaccination-schedule-special.json, source_ref 'NTS N° 246-MINSA/DGIESP-2026 — Esquema de vacunación para adultos con infección VIH/SIDA' y '— Esquema de vacunación en otros casos especiales'.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna conjugada, inactivada: polisacárido capsular purificado de Haemophilus influenzae tipo b (PRP) conjugado a una proteína transportadora."
+      }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna monovalente frente a Haemophilus influenzae tipo b (Hib), preparada a partir del polisacárido capsular purificado de la bacteria (PRP), conjugado a una proteína transportadora (habitualmente toxoide tetánico) para mejorar la respuesta inmune en lactantes. En el esquema regular del Perú, el componente Hib se administra siempre combinado dentro de la vacuna pentavalente o hexavalente; la presentación monovalente se reserva para indicaciones específicas en población de riesgo (casos especiales)."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Polisacárido capsular purificado de Hib (PRP) conjugado con toxoide tetánico (proteína transportadora): 10 mcg por dosis, según el componente Hib descrito para las vacunas pentavalente y hexavalente del calendario peruano."
+        ]
+      },
+      "flag": "Referencia derivada: la composición, presentación, conservación (tiempo de uso tras apertura/reconstitución) y el perfil de efectos post-vacunales se tomaron por analogía del componente Hib de las vacunas combinadas pentavalente/hexavalente del calendario peruano, porque no se pudo confirmar la marca/fabricante ni la ficha técnica propia del producto Hib monovalente disponible en el Perú. Verifique el inserto del producto que vaya a administrar."
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Frasco monodosis o multidosis, liofilizado o líquido, según el producto disponible."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Adulto con infección por VIH/SIDA.",
+          "Paciente esplenectomizado (esplenectomía programada o de urgencia).",
+          "Paciente oncohematológico / oncológico, iniciando de 3 a 6 meses posteriores al término de la quimioterapia."
+        ]
+      },
+      "flag": "En el esquema regular de la niña y el niño el Hib se administra combinado dentro de la pentavalente o la hexavalente y NO como monovalente. La presentación e indicación monovalente aquí descrita corresponde exclusivamente a los casos especiales del calendario peruano."
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Adulto con infección por VIH/SIDA: una dosis única.",
+          "Paciente esplenectomizado: una dosis única.",
+          "Paciente oncohematológico/oncológico: una dosis (sin vacunación previa), iniciando de 3 a 6 meses posteriores al término de la quimioterapia."
+        ]
+      },
+      "flag": "Esquema aplicable únicamente a los casos especiales listados; en el esquema regular el Hib se recibe dentro de la pentavalente/hexavalente (3 dosis a los 2, 4 y 6 meses). Verifique la norma vigente del MINSA antes de aplicar."
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": {
+        "kind": "text",
+        "text": "0.5 ml por dosis."
+      }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. No congelar."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intramuscular. Menor de 2 años: tercio medio del músculo vasto externo, cara anterolateral externa del muslo. Mayor de 2 años y adultos: músculo deltoides, cara lateral externa del brazo."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Reacciones locales: dolor, enrojecimiento e induración en el sitio de aplicación.",
+          "Reacciones sistémicas: alza térmica, irritabilidad."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Reacción alérgica a dosis previas de la vacuna o a uno de sus componentes."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Puede aplicarse simultáneamente con cualquier otra vacuna, ya sean estas vivas atenuadas o inactivadas."
+      }
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "vaccine_key": "vacuna-meningococo-acwy",
+  "name": "Vacuna Meningococo conjugada ACWY",
+  "short_name": "Meningococo ACWY",
+  "med_drug_id": "MED-VACUNA-MENINGOCOCO-ACWY",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, apartado 6",
+  "review_status": "published",
+  "sort_order": 18,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 489-508). La ficha está dividida en dos bloques de tabla por un salto de página: primera tabla (líneas 490-494) con tipo, descripción y composición; segunda tabla (líneas 496-508) con presentación, indicación, esquema, dosis, conservación, vía/sitio, jeringas, efectos, contraindicaciones y uso simultáneo. El título en el manual es 'VACUNA MENINGOCOCO (NIÑAS Y NIÑOS VIVIENDO CON VIH)': en el Esquema Nacional, esta vacuna está indicada específicamente para niñas y niños viviendo con VIH. El esquema (2 dosis a los 13 y 15 meses) y la indicación reflejan esta población. El nombre genérico 'Meningococo conjugada ACWY' se mantiene como denominación del principio activo (ítem 23 del catálogo de vacunas de la NTS 246). Correcciones OCR aplicadas: 'Vacunameningococ1catetravalenteque' → 'Vacuna meningocócica tetravalente que'; 'Nelsseria' (doble l) → 'Neisseria'; los números superíndice '1' adjuntos a los grupos A, C, Y en la composición son marcadores de nota al pie (indica conjugación con toxoide tetánico) — se eliminan del texto y se incorpora al pie de la lista; los puntos/relleno de OCR '••••' y '.....' son artefactos del tabulador original de la tabla, se eliminan; 'nolvo v disolvente' → 'polvo y disolvente'; 'seroaruoos A C, W, Y' → 'serogrupos A, C, W, Y'; 'meningítidis' (con tilde) → 'meningitidis' (sin tilde, nombre científico); 'lnvección' → 'Inyección'; 'Musloanterolateral(externo)enniñas' → 'Muslo anterolateral (externo) en niñas'; '1ce con aauia' → '1 cc con aguja' (1 cc equivale a 1 ml); 'excioientes' → 'excipientes'. INCERTIDUMBRE EN COMPOSICIÓN: el serogrupo A muestra '5 ó 10 microgramos' en el OCR (dos valores posibles), lo que podría reflejar distintas marcas comerciales con formulaciones ligeramente diferentes. Se transcribe fielmente. La vía/sitio de administración solo menciona niñas y niños menores de 2 años (muslo anterolateral); no hay texto en el OCR para mayores de 2 años. El campo de jeringas también termina truncado en '25G x 1' sin la pulgada final. REVISIÓN CLÍNICA (2026-07-06): (1) Composición serogrupo A '5 ó 10 microgramos' = ambigüedad REAL de marca, NO de OCR: las vacunas ACWY conjugadas a toxoide tetánico (como indica el manual) difieren en el contenido de A — Nimenrix (Pfizer) usa 5 µg y MenQuadfi (Sanofi) usa 10 µg; se MANTIENE el flag para que se confirme con la ficha técnica del producto adjudicado. (2) Esquema (2 dosis a 13 y 15 meses) e indicación (niñas/niños con VIH) verificados contra OCR 499/489. (3) Vía/sitio: el manual solo trae el sitio para <2 años, que es toda la población objetivo (esquema 13/15 meses); flag reformulado sin jerga OCR, orientando al deltoides para ≥2 años (rescate) según norma general IM. (4) Jeringas: truncamiento '25G x 1' resuelto como '25G × 1\"' (dT OCR línea 363 y fichas aprobadas), flag de usuario retirado.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": { "kind": "text", "text": "Vacuna conjugada." }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna meningocócica tetravalente que protege contra los serogrupos A, C, W, Y."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "flag": "El serogrupo A muestra '5 ó 10 microgramos' en el OCR: dos valores posibles, probablemente reflejo de distintas marcas comerciales. Verificar contra el PDF y la ficha técnica del producto adjudicado.",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Polisacárido de Neisseria meningitidis serogrupo A: 5 ó 10 microgramos",
+          "Polisacárido de Neisseria meningitidis serogrupo C: 5 microgramos",
+          "Polisacárido de Neisseria meningitidis serogrupo W: 5 microgramos",
+          "Polisacárido de Neisseria meningitidis serogrupo Y: 5 microgramos",
+          "Conjugados con toxoide tetánico como proteína portadora"
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Solución inyectable lista para usar, o frasco con polvo y disolvente para su reconstitución."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Prevención de enfermedad meningocócica invasiva causada por Neisseria meningitidis de los serogrupos A, C, W, Y. En el Esquema Nacional (NTS 246), indicada para niñas y niños viviendo con VIH."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "2 dosis: a los 13 meses y 15 meses."
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": { "kind": "text", "text": "0,5 ml." }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": { "kind": "text", "text": "+2 °C a +8 °C." }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "flag": "El manual solo detalla el sitio para menores de 2 años (muslo anterolateral externo), que cubre a la población objetivo de esta vacuna, ya que el esquema se aplica a los 13 y 15 meses. Para niños de 2 años o más (por ejemplo, dosis de rescate), administrar en el músculo deltoides según la norma general de administración intramuscular.",
+      "body": {
+        "kind": "text",
+        "text": "Inyección intramuscular. Muslo anterolateral (externo) en niñas y niños menores de 2 años."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "text",
+        "text": "Para administrar: jeringa descartable de 1 cc con aguja auto retráctil 25G × 1\"."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Pérdida del apetito, irritabilidad, somnolencia, insomnio.",
+          "Vómitos, diarrea, urticaria, llanto, prurito.",
+          "Fiebre e induración en el lugar de administración."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "text",
+        "text": "Hipersensibilidad al principio activo o a alguno de los excipientes."
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Puede ser aplicada simultáneamente con otras vacunas."
+      }
+    }
+  ]
+}

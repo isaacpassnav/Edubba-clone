@@ -1,0 +1,125 @@
+{
+  "vaccine_key": "vacuna-dtpa",
+  "name": "Vacuna Tdap (Difteria-Tétanos-Pertussis acelular)",
+  "short_name": "Tdap",
+  "med_drug_id": "MED-VACUNA-DTPA",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, apartado 6",
+  "review_status": "published",
+  "sort_order": 17,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 368-387). La sección OCR tiene como título 'VACUNA CONTRA DIFTERIA, TÉTANOS Y PERTUSSIS ACELULAR ITdanl' donde 'ITdanl' es OCR garbling de '(Tdap)'. La ficha está dividida en dos bloques de tabla por un salto de página: primera tabla (líneas 369-374) con tipo, descripción, composición y primera parte de presentación; segunda tabla (líneas 376-387) con continuación de presentación (instrucciones de uso/monodosis), indicación, esquema, dosis, conservación, vía/sitio, jeringas, efectos, contraindicaciones y uso simultáneo. Correcciones OCR aplicadas: 'oertussis' → 'pertussis'; 'v blanca' → 'y blanca'; 'alutaraldehido' → 'glutaraldehído'; 'caralateralexternadel brazo' → 'cara lateral externa del brazo'; 'Qeneral' → 'general'; 'Hipersensibilidaddespuésdela' → 'Hipersensibilidad después de la'; 'el tétano v la tos ferina' → 'el tétanos y la tos ferina'; '1mi' → '1 ml'. INCERTIDUMBRE EN COMPOSICIÓN: El OCR muestra 'Toxoide de tos ferina (Pn: 2,5 µg)'. 'Pn' es probablemente OCR de 'Pt' (Toxina Pertúsica / Pertussis toxin), que es la abreviatura estándar. Se mantiene 'Pt' con flag. La longitud de aguja '25G x 1' en jeringas parece truncada; se interpreta como '25G × 1\"' (1 pulgada). DIFERENCIA CLAVE RESPECTO A DPT: esta vacuna lleva pertussis ACELULAR (fracciones proteicas purificadas: toxoide, FHA, pertactina, fimbrias), NO células enteras. La indicación primaria es gestantes (20-36 semanas, en cada gestación) y brotes de tos ferina. NO se usa para esquema primario pediátrico; ese uso corresponde a pentavalente/hexavalente. REVISIÓN CLÍNICA (2026-07-06): abreviatura 'Pt' CONFIRMADA y flag de usuario retirado. El patrón completo de la composición (Toxoide tetánico 5 Lf, diftérico 2 Lf, PT 2,5 µg, FHA 5 µg, PRN 3 µg, FIM 5 µg) coincide exactamente con la vacuna Adacel (Sanofi), y 'PT' es la abreviatura universal de toxina/toxoide pertúsico ('Pn' no corresponde a ningún antígeno de esta vacuna) — el 'Pn' del OCR es garbling de 'Pt'. La corrección 'glutaraldehído' es trivial de OCR. Jeringas: truncamiento '25G x 1' resuelto como '25G × 1\"' (ver dT OCR línea 363 con la pulgada explícita y fichas aprobadas), flag de usuario retirado. Cotejo OCR 368-386 correcto: pertussis ACELULAR (fracciones proteicas, NO célula entera), indicación gestantes 20-36 sem/brotes, sin contaminación cruzada con DPT.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": { "kind": "text", "text": "Acelular inactivada." }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna adsorbida de toxoides de tétanos y difteria combinada con componentes de pertussis acelular."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Toxoide tetánico: 5 Lf",
+          "Toxoide diftérico: 2 Lf",
+          "Pertussis acelular – Toxoide de tos ferina (Pt): 2,5 µg",
+          "Pertussis acelular – Hemaglutinina filamentosa (FHA): 5 µg",
+          "Pertussis acelular – Pertactina (PRN): 3 µg",
+          "Pertussis acelular – Fimbrias tipos 2 y 3 (FIM): 5 µg",
+          "Excipientes: Fosfato de aluminio (adyuvante): 1,5 mg; 2-fenoxietanol: 0,6% (v/v)",
+          "Residuos del proceso de fabricación: cantidades ínfimas de formaldehído y glutaraldehído"
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Frasco de vidrio con 0,5 ml de suspensión inyectable. Suspensión uniforme, turbia y blanca. Vacuna monodosis. Antes del uso, inspeccionar en busca de partículas o materiales extraños y/o decoloración; agitar bien el frasco para obtener una suspensión uniforme y turbia."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Vacunación en cada embarazo para la inmunización pasiva contra la tos ferina."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "Gestantes: una dosis de Tdap entre las 20 a 36 semanas de gestación y en cada gestación (ver vacunación en gestante). Se debe considerar vacunación completa. Personal de salud que trabaja en áreas críticas y población mayor de 7 años en zonas de brote de Tos ferina. Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3."
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": { "kind": "text", "text": "0,5 ml." }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Frasco abierto: su uso es inmediato."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Vía intramuscular en la parte superior de la cara lateral externa del brazo (región deltoides)."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "text",
+        "text": "Jeringa descartable de 1 ml con aguja auto retráctil 25G × 1\"."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Reacciones locales: dolor, eritema, hinchazón en el lugar de la aplicación.",
+          "Reacciones sistémicas: alza térmica mayor a 38 °C, dolor de cabeza, náuseas, vómitos, diarrea, malestar general."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Hipersensibilidad a los principios activos o algún excipiente.",
+          "Hipersensibilidad después de la administración previa de una vacuna contra la difteria, el tétanos y la tos ferina."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede administrar simultáneamente con otras vacunas, ya sean vivos atenuados e inactivados."
+      }
+    }
+  ]
+}

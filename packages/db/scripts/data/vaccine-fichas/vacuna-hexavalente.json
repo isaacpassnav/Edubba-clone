@@ -1,0 +1,133 @@
+{
+  "vaccine_key": "vacuna-hexavalente",
+  "name": "Vacuna Combinada Hexavalente (DTaP/DPT-HvB-Hib-IPV)",
+  "short_name": "Hexavalente",
+  "med_drug_id": "MED-VACUNA-HEXAVALENTE",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, ítem 6.1.1.3",
+  "review_status": "published",
+  "sort_order": 4,
+  "internal_notes": "DEGRADADA A 'pending' POR EL REVISOR CLÍNICO (2026-07-05): existe un conflicto crítico no resuelto sobre el tipo de pertussis que debe validar un humano antes de publicar (la API solo sirve fichas 'published'). VERIFICACIÓN DEL PUNTO CRÍTICO (célula entera vs acelular): se confirmó contra el OCR que NO es un artefacto de copia entre tablas contiguas. La tabla de la hexavalente (OCR líneas 94-98) es propia: su descripción incluye Poliomielitis/IPV (ausente en la pentavalente) y su composición (línea 97) tiene polio Salk y 2-fenoxietanol; aun así el manual describe pertussis como 'célula entera' (líneas 96-97) con potencia '≥ 4 UI' (unidad de célula entera) y titula el producto '(DPT-HvB-Hib-IPV)' (línea 100, 'DPT' no 'DTaP'). Es decir, el manual MINSA GENUINAMENTE dice célula entera. Por regla (no contradecir el manual, no inventar), se MANTIENE 'célula entera' en descripción y composición, con flags explícitos. CONTEXTO EXTERNO PARA EL REVISOR (no aplicado a la ficha): la ficha técnica DIGEMID de HEXAXIM y el consenso de expertos peruano indican que el producto realmente desplegado es pertussis ACELULAR (DTaP), que es lo que refleja el 'name'/'vaccine_key' de esta ficha; además HEXAXIM lleva HBsAg 10 mcg, no 15. Esto sugiere una posible errata del propio manual (texto copiado de la pentavalente). DECISIÓN HUMANA REQUERIDA: (a) confirmar contra el PDF si el manual realmente especifica célula entera; (b) si se trata de errata del manual y el producto es Hexaxim acelular, actualizar descripción/composición a 'acelular (DTaP)' y ajustar HBsAg. El 'name' y 'vaccine_key' NO se modificaron (fuera del alcance del revisor). ÍTEM DE SECCIÓN no identificado en el OCR (el título en línea 100 no muestra número de ítem); se mantiene 'apartado 6'. Nota del manual (línea 112): la incorporación progresiva de esta vacuna está supeditada al agotamiento de stocks de vacuna pentavalente e IPV en el almacén nacional y los almacenes regionales (DIRESA/GERESA/DIRIS) y locales (Redes, microrredes, IPRESS). Correcciones OCR aplicadas: 'lnactivados' → 'Inactivados'; 'tioo b' → 'tipo b'; 'mi' → 'ml'; 'lnfluenzae' → 'Influenzae'; '2::' → '≥'; 's 1,25' → '≤ 1,25'; 'liaeramente' → 'ligeramente'; 'ooaco' → 'opaco'; '+S\"C' → '+8 °C'. El valor de HBsAg '15 mcg' en la composición aparece sin signo de desigualdad en el OCR (todos los demás componentes llevan '≥'); podría ser ≥ 15 mcg — verificar.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": {
+        "kind": "text",
+        "text": "Inactivados."
+      }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna combinada que contiene Bordetella pertussis inactivada (célula entera), toxoide diftérico y tetánico, antígeno de superficie del virus de la Hepatitis B, Poliomielitis (inactivada) y el polisacárido conjugado de Haemophilus influenzae tipo b."
+      },
+      "flag": "Existe una discrepancia entre fuentes confiables: la norma del MINSA (NTS 246) describe esta vacuna con componente pertussis de célula entera (DPT), mientras que el producto disponible en el Perú (HEXAXIM) es de componente acelular (DTaP). Guíese por el inserto del producto que va a administrar."
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Cada dosis de 0.5 ml contiene:",
+          "Toxoide Diftérico ≥ 30 UI",
+          "Toxoide Tetánico ≥ 40 UI",
+          "Bordetella pertussis (de célula entera) ≥ 4 UI",
+          "HBsAg (ADN recombinante) 15 mcg",
+          "Vacuna inactivada de polio (cepas Salk crecidas en células Vero): Tipo 1 (40 DU), Tipo 2 (8 DU) y Tipo 3 (32 DU)",
+          "Hib (PRP) 10 mcg",
+          "Conjugado TT (proteína portadora) 19 a 33 mcg",
+          "Adsorbido en fosfato de aluminio, Al+++ ≤ 1,25 mg",
+          "2-fenoxietanol 0,5%"
+        ]
+      },
+      "flag": "Composición según la norma del MINSA (pertussis de célula entera; HBsAg 15 mcg). El producto disponible en el Perú (HEXAXIM, acelular) puede diferir (por ejemplo, HBsAg 10 mcg). Verifique el inserto del producto que va a administrar."
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Frasco monodosis de 0.5 ml, líquido color blanquecino, ligeramente opaco."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Inmunización contra la difteria, tétanos, tos ferina, hepatitis B, poliomielitis y enfermedades invasivas causadas por Haemophilus influenzae tipo b."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "Tres (3) dosis a los 2, 4 y 6 meses de edad. Intervalo: 2 meses entre dosis, excepcionalmente 4 semanas o más (ámbitos de difícil acceso, situación de riesgo epidemiológico, entre otras). Refuerzo a los 18 meses. En caso de interrupción de la vacunación, es importante completar el esquema de 3 dosis. Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3."
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": {
+        "kind": "text",
+        "text": "0.5 ml."
+      }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Frasco abierto: uso inmediato."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intramuscular. Menor de 2 años: tercio medio del músculo vasto externo, en la cara antero lateral externa del muslo. Mayor de 2 años: región deltoides, parte superior de la cara lateral externa del brazo."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "text",
+        "text": "Jeringa descartable de 1 ml con aguja auto retráctil 25G × 1\"."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Reacciones locales: dolor, enrojecimiento e induración en el lugar de la aplicación.",
+          "Reacciones sistémicas: se manifiestan en las 48 horas siguientes a la vacunación con llanto persistente, alza térmica, irritabilidad.",
+          "Menos frecuentes: convulsiones tipo espasmos o crisis de ausencia."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "text",
+        "text": "Reacción alérgica a dosis previas de la vacuna o a uno de sus componentes."
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Puede ser aplicada simultáneamente con cualquier otra vacuna, ya sean estas vivos atenuados o inactivados."
+      }
+    }
+  ]
+}

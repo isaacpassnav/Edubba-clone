@@ -1,0 +1,109 @@
+{
+  "vaccine_key": "vacuna-polio-opv",
+  "name": "Vacuna Antipolio oral (APO / OPV)",
+  "short_name": "OPV",
+  "med_drug_id": "MED-VACUNA-POLIO-OPV",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, ítem 6.1.1.8",
+  "review_status": "published",
+  "sort_order": 8,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 194-207). El encabezado de sección en línea 208 es claro: '6.1.1.8. VACUNA ANTIPOLIO ORAL DE POLIOVIRUS (APO O SABIN)'. La vacuna es oral y el manual NO incluye campo 'JERINGAS A UTILIZAR'; esa sección se omite. OCR corregidos: 'Tipo-1 ≥ 1060 DICCso' → 'Tipo 1 ≥ 10⁶·⁰ DICC₅₀' (exponente OCR: '1060' representa 10^6.0, la secuencia de dígitos colapsa el exponente); 'Tipo 111' → 'Tipo III' (111=III romano); '105•8 DICCso' → '10⁵·⁸ DICC₅₀' (punto medio '•' es separador decimal); 'Sepuedeaplicar' → 'Se puede aplicar' (espacios faltantes, OCR común); 'delos' → 'de los'; 'mi' → 'ml'. REVISIÓN CLÍNICA (2026-07-05): potencias VERIFICADAS contra la especificación WHO de bOPV (vacuna antipolio oral bivalente tipos 1 y 3, prequalification): tipo 1 no menos de 10⁶·⁰ CCID50/DICC50 y tipo 3 no menos de 10⁵·⁸ CCID50/DICC50 — coincidencia exacta con la reconstrucción OCR; flag de composición resuelto. Bivalente (tipos 1 y 3, sin tipo 2) es correcto para el esquema post-switch 2016. REVISIÓN 2 (2026-07-06): cotejo campo por campo contra OCR líneas 195-206 CORRECTO. Potencias 10⁶·⁰ / 10⁵·⁸ DICC₅₀ confirmadas; contraste con rotavirus verificado: en OPV SÍ se administra dosis de reemplazo si el niño regurgita (opuesto a rotavirus) — correctamente reflejado. Contraindicación por inmunodeficiencia personal/familiar (reemplazo por IPV) presente. Sin flags. Aprobada para publicación.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": { "kind": "text", "text": "Virus vivo atenuado." }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna bivalente que contiene las suspensiones de los tipos 1 y 3 de poliovirus vivo atenuado (cepa Sabin)."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Una dosis de 2 gotas contiene:",
+          "Virus de polio (Sabin) cultivado en células del riñón de mono.",
+          "Tipo 1: ≥ 10⁶·⁰ DICC₅₀.",
+          "Tipo III: ≥ 10⁵·⁸ DICC₅₀.",
+          "Neomicina: 15 mcg.",
+          "Estabilizante: MgCl₂ 1 M."
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "text",
+        "text": "Frasco multidosis de 10 dosis. El color puede variar de amarillo claro a rosa oscuro."
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Prevención de la poliomielitis."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "text",
+        "text": "2.º refuerzo contra poliomielitis a los 4 años 11 meses 29 días. Una dosis adicional ante riesgo epidemiológico, definida según el país. Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3."
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": { "kind": "text", "text": "2 gotas." }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Luego de la apertura del frasco se puede conservar 4 semanas."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Oral. Si el niño escupe o regurgita la vacuna, se administra 1 dosis de reemplazo."
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "text",
+        "text": "Es una vacuna segura; en raras ocasiones pueden ocurrir eventos adversos."
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "text",
+        "text": "Inmunodeficiencia personal y/o en el núcleo familiar (siendo reemplazada por IPV en ese caso) y niños de madre con tratamiento inmunosupresor."
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede aplicar simultáneamente con cualquier otra vacuna, ya sean estas vivos atenuados o inactivados."
+      }
+    }
+  ]
+}

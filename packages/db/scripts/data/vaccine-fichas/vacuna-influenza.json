@@ -1,0 +1,191 @@
+{
+  "vaccine_key": "vacuna-influenza",
+  "name": "Vacuna contra la Influenza",
+  "short_name": "Influenza",
+  "med_drug_id": "MED-VACUNA-INFLUENZA",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, ítem 6.1.1.20",
+  "review_status": "published",
+  "sort_order": 9,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 424-446). El encabezado de sección en línea 432 lee '6.11. .20.' — interpretado como 6.1.1.20. La ficha abarca tres bloques de tabla: primero (líneas 424-431) cubre tipo, descripción, composición, presentación, indicación y esquema pediátrico; segundo (líneas 433-437) continúa el esquema adulto y la dosis; tercero (líneas 439-446) cubre conservación, vía, jeringas, efectos, contraindicación y uso simultáneo. Nota sobre presentación: el OCR dice '1 frasco de vidrio por 1 dosis (0.5 mi)' tanto para la monodosis pediátrica como adulto; sin embargo, la dosis pediátrica es 0,25 ml — el frasco monodosis de 0,5 ml probablemente contiene el volumen adulto completo y para pediátrica se administra la mitad. Verificar contra PDF. OCR corregidos: 'Virus lna,ctivado' → 'Virus Inactivado'; 'v ceoas' → 'y cepas'; 'tioo B' → 'tipo B'; 'oor' → 'por'; '6.11. .20.' → '6.1.1.20'; 'mi' → 'ml'; 'lnfluenza' (l inicial) → 'Influenza'; espacios faltantes en palabras concatenadas frecuentes. REVISIÓN CLÍNICA (2026-07-05): el manual denomina la vacuna 'trivalente' (línea 427); a partir de la temporada 2024 la OMS recomienda formulaciones trivalentes tras el retiro del linaje B/Yamagata, por lo que 'trivalente' es consistente con la práctica vigente (NO es un dato desactualizado). Se reformuló el flag de composición: en vez de sugerir cambio a cuadrivalente, se pide confirmar las cepas estacionales del lote en DIGEMID. Flag de presentación MANTENIDO: el OCR (línea 428) indica frasco monodosis de 0,5 ml para presentación pediátrica y adulto por igual, mientras la dosis pediátrica administrada es 0,25 ml (línea 436) — discrepancia presente en el propio manual; requiere cotejo humano contra PDF/ficha técnica. REVISIÓN 2 (2026-07-06): cotejo contra OCR líneas 425-445 CORRECTO. Campo clínicamente accionable (Dosis) es inequívoco y correcto: 0,25 ml pediátrica / 0,50 ml adulto (OCR línea 436) — la discrepancia está solo en el volumen del frasco de PRESENTACIÓN, no en la dosis administrada, por lo que NO constituye conflicto grave y se conserva 'published' con flag ámbar. Esquema pediátrico (menores de 1 año: 2 dosis a los 6 y 7 m; 1-2 años: 1 dosis anual) y contraindicación en menores de 6 meses verificados. Flag de composición reformulado (trivalente vigente, se pide confirmar cepas estacionales); flag de presentación reformulado sin jerga interna. Aprobada con 2 flags.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": {
+        "kind": "text",
+        "text": "Inactivado."
+      }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna que confiere inmunidad contra los serotipos prevalentes de la influenza según su circulación estacional. Las cepas varían cada año de acuerdo a las recomendaciones de la Organización Mundial de la Salud."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "text",
+        "text": "Vacuna trivalente que contiene cepas de virus fraccionado, inactivados y purificados, obtenidos en cultivos celulares de pollo. Incluye cepas de influenza A (H1N1 y H3N2) y cepas de influenza tipo B."
+      },
+      "flag": "Las cepas incluidas se actualizan cada temporada; verifique las cepas del lote vigente antes de administrar."
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "variants",
+        "columns": [
+          "Pediátrica",
+          "Adulto"
+        ],
+        "rows": [
+          {
+            "label": "Monodosis",
+            "values": [
+              "1 frasco de vidrio por 1 dosis (0,5 ml).",
+              "1 frasco de vidrio por 1 dosis (0,5 ml)."
+            ]
+          },
+          {
+            "label": "Multidosis",
+            "values": [
+              "1 frasco de vidrio por 10 dosis (5 ml).",
+              "1 frasco de vidrio por 10 dosis (5 ml)."
+            ]
+          }
+        ]
+      },
+      "flag": "El frasco monodosis indicado es de 0,5 ml, pero la dosis pediátrica a administrar es 0,25 ml. Confirme el volumen del frasco antes de fraccionar."
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Profilaxis contra el virus de la influenza. La vacuna contra la influenza se administra una vez cada año."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "variants",
+        "columns": [
+          "Pediátrica",
+          "Adulto"
+        ],
+        "rows": [
+          {
+            "label": "Población objetivo",
+            "values": [
+              "Niños y niñas hasta los 2 años, 11 meses y 29 días de edad. Menores de 1 año: administrar 2 dosis, a los 6 y 7 meses. De 1 y 2 años: administrar 1 dosis cada año.",
+              "A partir de los 3 años de edad se utiliza la presentación de adulto. Administrar 1 dosis cada año. Vacunar a personas con comorbilidad: enfermedades cardiovasculares, respiratorias crónicas, enfermedad renal, diabetes, obesidad, otras enfermedades metabólicas, cáncer o inmunodeficiencia en fase controlada, hipertensión arterial, accidentes cerebrovasculares, enfermedades neurodegenerativas (Enf. de Parkinson, ELA, entre otras que reciben controles médicos). Vacunar en pacientes sin síntomas respiratorios activos o reagudizados. Adulto mayor: de 60 años a más. Personal de Salud. Grupos de riesgo: población de distritos con bajas temperaturas (heladas y friajes), comunidades nativas, estudiantes de ciencias de la salud, Fuerzas Armadas, personal PNP, Cruz Roja, Bomberos y Defensa Civil, población privada de libertad, centros de rehabilitación y casas de reposo, trabajadores avícolas, gestantes (ver esquema). Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": {
+        "kind": "variants",
+        "columns": [
+          "Pediátrica",
+          "Adulto"
+        ],
+        "rows": [
+          {
+            "label": null,
+            "values": [
+              "0,25 ml (dosis pediátrica).",
+              "0,50 ml (desde los 3 años)."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "variants",
+        "columns": [
+          "Pediátrica",
+          "Adulto"
+        ],
+        "rows": [
+          {
+            "label": null,
+            "values": [
+              "+2 °C a +8 °C. Luego de la apertura del frasco se puede conservar 4 semanas.",
+              "+2 °C a +8 °C. Frasco abierto: su uso es inmediato."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "text",
+        "text": "Intramuscular. Menor de 2 años: músculo vasto externo, en la cara anterolateral externa del muslo (pierna). De 2 años a más: músculo deltoides, cara lateral externa, tercio superior del brazo."
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "variants",
+        "columns": [
+          "Pediátrica",
+          "Adulto"
+        ],
+        "rows": [
+          {
+            "label": null,
+            "values": [
+              "Jeringa descartable de 1 ml con aguja auto retráctil 25G × 1\".",
+              "Jeringa prellenada o jeringa descartable de 1 ml con aguja auto retráctil 25G × 1\"."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Reacciones locales: dolor, enrojecimiento, edema e induración en el lugar de la inyección.",
+          "Reacciones sistémicas: alza térmica, malestar general y mialgias; usualmente desaparecen en 2 a 3 días."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Antecedente de reacción alérgica severa a dosis previa de la vacuna o sus componentes.",
+          "Lactantes menores de 6 meses de edad."
+        ]
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede administrar simultáneamente con cualquier otra vacuna vivos atenuados o inactivados."
+      }
+    }
+  ]
+}

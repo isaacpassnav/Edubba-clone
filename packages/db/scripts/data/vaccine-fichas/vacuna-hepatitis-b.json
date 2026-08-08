@@ -1,0 +1,198 @@
+{
+  "vaccine_key": "vacuna-hepatitis-b",
+  "name": "Vacuna contra el Virus de Hepatitis B (HvB) monovalente",
+  "short_name": "HvB",
+  "med_drug_id": "MED-VACUNA-HEPATITIS-B",
+  "manual_ref": "NTS N° 246-MINSA/DGIESP-2026, ítem 6.2",
+  "review_status": "published",
+  "sort_order": 2,
+  "internal_notes": "Extraído del OCR (minsa-ocr-tablas.txt, líneas 67-93). El contenido abarca dos bloques de tabla separados por un salto de página en el manual original: la primera tabla cubre tipo, descripción, composición, presentación, indicación y esquema (líneas 67-80); la segunda tabla cubre vía, jeringas, efectos, contraindicación y uso simultáneo (líneas 87-93). Dosis y conservación están en un bloque intermedio (líneas 81-84). El ítem exacto de sección se lee como '.2.' en el título OCR de línea 77; se interpreta como 6.2, pero verificar contra el PDF. El carácter 'V' al final de línea 75 es artefacto OCR omitido. Los prefijos '1e' antes de componentes en composición (líneas 71) son artefactos OCR de viñetas, suprimidos. 'fafü:ia' (línea 90) se corrigió a 'fatiga' por contexto inequívoco. '5/B1'' (línea 89) se corrigió a '5/8\"' (calibre de aguja estándar para RN). '+2.,C' (línea 82) = '+2 °C'. 'aenética' (línea 69) = 'genética'. 'ooalescente' (líneas 72) = 'opalescente'. La línea 83 ('Intramuscular:Intramuscular') es un artefacto de tabla partida por OCR; la vía real se tomó de líneas 87-88. La secuencia de dosis (primera/segunda/tercera dosis) es compartida para ambas poblaciones según línea 80 del OCR.",
+  "sections": [
+    {
+      "key": "tipo_vacuna",
+      "label": "Tipo de vacuna",
+      "body": {
+        "kind": "text",
+        "text": "Inactivado recombinante."
+      }
+    },
+    {
+      "key": "descripcion",
+      "label": "Descripción",
+      "body": {
+        "kind": "text",
+        "text": "Contiene el antígeno de superficie (HBsAg) de la Hepatitis B (HvB), obtenido por técnicas de recombinación genética (ADN recombinante)."
+      }
+    },
+    {
+      "key": "composicion",
+      "label": "Composición",
+      "body": {
+        "kind": "variants",
+        "columns": [
+          "Pediátrica",
+          "Adulto"
+        ],
+        "rows": [
+          {
+            "label": null,
+            "values": [
+              "Cada dosis de 0.5 ml de la vacuna HvB contiene: Antígeno de superficie hepatitis B 10 mcg. Gel de hidróxido de aluminio. Tiomersal.",
+              "Cada dosis de 1 ml de la vacuna HvB contiene: Antígeno de superficie hepatitis B 20 mcg. Gel de hidróxido de aluminio. Tiomersal."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "presentacion",
+      "label": "Presentación",
+      "body": {
+        "kind": "variants",
+        "columns": [
+          "Pediátrica",
+          "Adulto"
+        ],
+        "rows": [
+          {
+            "label": null,
+            "values": [
+              "Frasco monodosis de 0.5 ml, suspensión líquida levemente opalescente.",
+              "Frasco monodosis de 1 ml, suspensión líquida levemente opalescente."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "indicacion",
+      "label": "Indicación",
+      "body": {
+        "kind": "text",
+        "text": "Prevención de la transmisión de la hepatitis B."
+      }
+    },
+    {
+      "key": "esquema_vacunacion",
+      "label": "Esquema de vacunación",
+      "body": {
+        "kind": "variants",
+        "columns": [
+          "Pediátrica",
+          "Adulto"
+        ],
+        "rows": [
+          {
+            "label": "Población objetivo",
+            "values": [
+              "Recién nacidos con peso igual o mayor de 1500 g, administrar dentro de las 12 primeras horas de nacidos (ideal), máximo dentro de las 24 horas, usando vacuna contra HVB monovalente. Excepcionalmente en partos domiciliarios se podrá vacunar hasta los 7 días de nacido. Niñas y niños menores de 5 años que han presentado reacción adversa severa a la vacuna pentavalente o hexavalente. De 7 a 19 años 11 meses 29 días que no han iniciado, completado o no muestran evidencias de haber recibido las 3 dosis de vacuna HvB en su esquema primario con vacuna pentavalente o hexavalente.",
+              "A partir de 20 años que no recibió o completó el esquema primario. Población que vive en áreas de alta prevalencia de HvB. Sin límite de edad. Personal de salud, de limpieza y estudiantes de salud. Gestante: ver esquema en el numeral 6.2.1. Poblaciones indígenas. Trabajadores Sexuales (TS), Hombres que tienen sexo con hombres (HSH). Miembros de las Fuerzas Armadas, Policía Nacional del Perú, Cruz Roja, Defensa Civil, Bomberos, población privada de la libertad, inmigrantes y refugiados. Otros grupos de riesgo (véase esquema de vacunación en condiciones especiales)."
+            ]
+          },
+          {
+            "label": "Secuencia de dosis (ambas poblaciones)",
+            "values": [
+              "Primera dosis: al primer contacto con el EE.SS. Segunda dosis: al mes de la primera dosis. Tercera dosis: a los cinco meses de la segunda dosis (excepto recién nacidos). Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3.",
+              "Primera dosis: al primer contacto con el EE.SS. Segunda dosis: al mes de la primera dosis. Tercera dosis: a los cinco meses de la segunda dosis. Ver: Dosis de rescate en Anexo 2 y casos especiales en ítem 6.3."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "dosis",
+      "label": "Dosis (cantidad)",
+      "body": {
+        "kind": "variants",
+        "columns": [
+          "Pediátrica",
+          "Adulto"
+        ],
+        "rows": [
+          {
+            "label": null,
+            "values": [
+              "Recién nacido: dosis única de 0.5 ml. En niños, niñas y adolescentes hasta los 19 años 11 meses 29 días: 3 dosis de 0.5 ml.",
+              "Desde 20 años: 1 ml (según esquema primario)."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "conservacion",
+      "label": "Conservación de la vacuna",
+      "body": {
+        "kind": "text",
+        "text": "+2 °C a +8 °C. Frasco abierto: su uso es inmediato."
+      }
+    },
+    {
+      "key": "via_sitio_administracion",
+      "label": "Vía y sitio de administración",
+      "body": {
+        "kind": "variants",
+        "columns": [
+          "Pediátrica",
+          "Adulto"
+        ],
+        "rows": [
+          {
+            "label": null,
+            "values": [
+              "Intramuscular. Menor de 2 años: tercio medio del músculo vasto externo, en la cara antero lateral externa del muslo. Mayor de 2 años: región deltoides, parte superior de la cara lateral externa del brazo.",
+              "Intramuscular. Región deltoides, parte superior de la cara lateral externa del brazo."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "jeringas",
+      "label": "Jeringas a utilizar",
+      "body": {
+        "kind": "variants",
+        "columns": [
+          "Pediátrica",
+          "Adulto"
+        ],
+        "rows": [
+          {
+            "label": null,
+            "values": [
+              "Jeringa descartable de 1 ml con aguja auto retráctil 25G × 5/8\" para el RN. Jeringa descartable de 1 ml con aguja auto retráctil de 25G × 1\", para niños de 2 meses a más.",
+              "Jeringa descartable de 1 ml con aguja auto retráctil de 25G × 1\"."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "efectos_post_vacunales",
+      "label": "Posibles efectos post-vacunales",
+      "body": {
+        "kind": "list",
+        "items": [
+          "Nivel local: dolor, eritema, edema e induración.",
+          "Nivel sistémico: malestar general, cefalea, fatiga o irritabilidad."
+        ]
+      }
+    },
+    {
+      "key": "contraindicaciones",
+      "label": "Contraindicaciones",
+      "body": {
+        "kind": "text",
+        "text": "Personas con hipersensibilidad conocida a cualquiera de sus componentes."
+      }
+    },
+    {
+      "key": "uso_simultaneo",
+      "label": "Uso simultáneo con otras vacunas",
+      "body": {
+        "kind": "text",
+        "text": "Se puede aplicar simultáneamente con cualquier otra vacuna, ya sean estas vivos atenuados o inactivados."
+      }
+    }
+  ]
+}
