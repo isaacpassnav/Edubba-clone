@@ -4,7 +4,7 @@ Medical intelligence platform built from Lima with a LATAM/global vision.
 Turborepo monorepo. Intelligent pharmacological reference
 (multimodal medication search, interaction checker, offline-ready).
 
-Software Demo Video: https://www.youtube.com/watch?v=1Hb1FDhIw1Y
+Software Demo Video: https://www.youtube.com/watch?v=VzRtBYmG1yE&t=159s
 
 ## What's included
 
